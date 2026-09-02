@@ -2841,24 +2841,47 @@ window.addEventListener('keydown',e=>{
 
 // --- PANTALLA COMPLETA ---
 const fsBtn = document.getElementById('fullscreen');
+
+// Dentro de un iframe (Google Sites, Notion, Moodle...) el navegador bloquea la
+// Fullscreen API salvo que el iframe lleve allow="fullscreen", cosa que esos
+// editores no dejan configurar. En ese caso el boton abre la presentacion en
+// una pestana nueva, donde la pantalla completa si funciona.
+const inFrame = (() => { try { return window.self !== window.top; } catch(e){ return true; } })();
+const fsAllowed = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const useNewTab = inFrame && !fsAllowed;
+
 function isFullscreen(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+
+function openStandalone(){
+  window.open(window.location.href, '_blank', 'noopener');
+}
+
 function toggleFullscreen(){
+  if(useNewTab){ openStandalone(); return; }
   if(!isFullscreen()){
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
-    if(req) Promise.resolve(req.call(el)).catch(()=>{});
+    if(!req){ openStandalone(); return; }
+    Promise.resolve(req.call(el)).catch(() => openStandalone());
   } else {
     const exit = document.exitFullscreen || document.webkitExitFullscreen;
     if(exit) Promise.resolve(exit.call(document)).catch(()=>{});
   }
 }
+
 function syncFsBtn(){
   if(!fsBtn) return;
+  if(useNewTab){
+    fsBtn.textContent = '↗';
+    fsBtn.title = 'Abrir en pantalla completa (pestana nueva)';
+    return;
+  }
   const on = isFullscreen();
   fsBtn.textContent = on ? '✕' : '⛶';
   fsBtn.title = on ? 'Salir de pantalla completa (F / Esc)' : 'Pantalla completa (F)';
   document.body.classList.toggle('is-fullscreen', on);
 }
+
 if(fsBtn) fsBtn.onclick = toggleFullscreen;
 document.addEventListener('fullscreenchange', syncFsBtn);
 document.addEventListener('webkitfullscreenchange', syncFsBtn);
