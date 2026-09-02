@@ -2833,6 +2833,7 @@ window.addEventListener('keydown',e=>{
   if (e.target.isContentEditable) return; // Allow typing in edit mode
   const tag = (e.target.tagName||'').toUpperCase();
   if (tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return; // Allow typing in form fields
+  if (tag==='VIDEO'||tag==='AUDIO') return; // Let the player handle space/arrows
   if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();revealNext();}
   else if(e.code==='ArrowLeft'){e.preventDefault();revealPrev();}
   else if((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey && !e.altKey){e.preventDefault();toggleFullscreen();}
