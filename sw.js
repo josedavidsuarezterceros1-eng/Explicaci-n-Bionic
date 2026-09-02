@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bionic-presenter-cache-v1';
+const CACHE_NAME = 'bionic-presenter-cache-v3';
 
 // Recursos críticos para precargar apenas se abre la página
 const PRECACHE_URLS = [
@@ -46,6 +46,22 @@ self.addEventListener('fetch', event => {
   
   // Extensiones de Chrome y peticiones externas raras no las cacheamos
   if (!event.request.url.startsWith('http')) return;
+
+  // El HTML SIEMPRE se pide primero a la red (Network First), para que los
+  // cambios en index.html se vean sin tener que borrar la cache a mano.
+  // La cache queda solo como respaldo si no hay internet.
+  const isHTML = event.request.mode === 'navigate' ||
+                 (event.request.headers.get('accept') || '').includes('text/html');
+  if (isHTML) {
+    event.respondWith(
+      fetch(event.request).then(networkResponse => {
+        const copy = networkResponse.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        return networkResponse;
+      }).catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
