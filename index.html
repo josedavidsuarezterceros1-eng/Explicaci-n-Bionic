@@ -290,6 +290,8 @@
     transition: opacity 0.3s ease;
   }
   .controls:hover { opacity: 1; }
+  #fullscreen { font-size: 16px; line-height: 1; padding-left: 10px; padding-right: 10px; }
+  body.is-fullscreen .keyboard-tip { display: none; }
   
   button {
     font-family: 'Baloo 2', sans-serif;
@@ -713,6 +715,7 @@
     <span class="sep"></span>
     <button id="reveal" title="Revelar siguiente (Espacio)">revelar</button>
     <button id="reset" title="Reiniciar">reiniciar</button>
+    <button id="fullscreen" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
   </div>
 
   <div class="keyboard-tip">💡 Presiona <b>Espacio</b> para revelar · <b>Flechas</b> para navegar</div>
@@ -2830,7 +2833,33 @@ window.addEventListener('keydown',e=>{
   if (e.target.isContentEditable) return; // Allow typing in edit mode
   if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();revealNext();}
   else if(e.code==='ArrowLeft'){e.preventDefault();revealPrev();}
+  else if(e.key==='f'||e.key==='F'){e.preventDefault();toggleFullscreen();}
 });
+
+// --- PANTALLA COMPLETA ---
+const fsBtn = document.getElementById('fullscreen');
+function isFullscreen(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function toggleFullscreen(){
+  if(!isFullscreen()){
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(req) Promise.resolve(req.call(el)).catch(()=>{});
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if(exit) Promise.resolve(exit.call(document)).catch(()=>{});
+  }
+}
+function syncFsBtn(){
+  if(!fsBtn) return;
+  const on = isFullscreen();
+  fsBtn.textContent = on ? '✕' : '⛶';
+  fsBtn.title = on ? 'Salir de pantalla completa (F / Esc)' : 'Pantalla completa (F)';
+  document.body.classList.toggle('is-fullscreen', on);
+}
+if(fsBtn) fsBtn.onclick = toggleFullscreen;
+document.addEventListener('fullscreenchange', syncFsBtn);
+document.addEventListener('webkitfullscreenchange', syncFsBtn);
+syncFsBtn();
 
 goto(0);
 </script>
