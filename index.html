@@ -158,12 +158,14 @@
   .item.word { opacity: 0; transform: translateY(18px) scale(.7); }
   .item.show { opacity: 1; transform: none; }
 
-  .item.gif img {
+  .item.gif img, .item.gif video.clip {
     width: 100%;
     height: 100%;
     object-fit: contain;
     pointer-events: none;
   }
+  /* LIVIANA: fondo blanco del reproductor, o el navegador dibuja una línea gris en el borde del clip */
+  .item.gif video.clip { background: #fff; display: block; }
   .item.gif.show { cursor: pointer; }
   .item.gif.show:hover { transform: scale(1.04) rotate(0.5deg); }
 
@@ -1902,7 +1904,7 @@ const SLIDES = [
   },
   {
     "isVideo": true,
-    "videoSrc": "media1.mp4"
+    "videoSrc": "media1_rnnoise_compuerta.mp4"
   },
   {
     "isCustom": true,
@@ -2465,6 +2467,7 @@ function buildSlide(slide, idx){
     
     const vid = document.createElement('video');
     vid.src = 'img/' + slide.videoSrc;
+    vid.preload = 'none'; // LIVIANA: el video no se baja hasta que se le da play
     vid.controls = true;
     vid.style.position = 'absolute';
     vid.style.inset = '10%';
@@ -2674,8 +2677,19 @@ function buildSlide(slide, idx){
   slide.groups.forEach((g,gi)=>{
     const gif=document.createElement('div');
     gif.className='item gif'; gif.dataset.group=gi;
-    const im=document.createElement('img'); im.src='img/'+g.img; im.alt=g.en; im.loading='lazy';
-    gif.appendChild(im); place(gif,g.i); sEl.appendChild(gif);
+    // LIVIANA: el GIF se muestra como un video corto en bucle (mismo dibujo, mucho más
+    // liviano). La dirección queda en data-src y se carga solo cuando hace falta.
+    // Si el video no carga, vuelve al GIF de siempre.
+    const clip=document.createElement('video');
+    clip.className='clip'; clip.muted=true; clip.loop=true; clip.playsInline=true;
+    clip.preload='none'; clip.setAttribute('aria-label', g.en);
+    clip.dataset.src='img/'+g.img.replace(/\.gif$/i, '.mp4');
+    clip.addEventListener('error', ()=>{
+      if (!clip.getAttribute('src')) return; // se descargó a propósito, no es un error
+      const im=document.createElement('img'); im.src='img/'+g.img; im.alt=g.en;
+      clip.replaceWith(im);
+    });
+    gif.appendChild(clip); place(gif,g.i); sEl.appendChild(gif);
 
     const en=document.createElement('div');
     en.className='item word en'; en.dataset.group=gi; en.textContent=g.en;
@@ -2695,6 +2709,39 @@ function buildSlide(slide, idx){
 }
 
 SLIDES.forEach(buildSlide);
+
+// ── LIVIANA: los videos cortos (ex GIFs) solo corren en la diapositiva que se ve ──
+// Antes las diapositivas quedaban armadas con sus 12 GIFs (49 MB) animándose todo
+// el tiempo aunque estuvieran escondidas. Ahora: la diapositiva actual reproduce sus
+// clips, la siguiente los deja cargados y quietos (aparecen sin espera), y el resto
+// se descarga de la memoria.
+let _gifTimer = null;
+function gifsActivar(idx){
+  const actual = stage.querySelector(`.slide[data-idx="${idx}"]`);
+  if (actual) actual.querySelectorAll('video.clip').forEach(v => {
+    if (!v.getAttribute('src')) v.src = v.dataset.src;
+    v.preload = 'auto';
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+  const sig = stage.querySelector(`.slide[data-idx="${(idx + 1) % SLIDES.length}"]`);
+  if (sig) sig.querySelectorAll('video.clip').forEach(v => {
+    if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+  });
+  // Apagar los demás después del fundido (0,45 s), para no dejar un hueco mientras se va
+  clearTimeout(_gifTimer);
+  _gifTimer = setTimeout(() => {
+    const sigIdx = (cur + 1) % SLIDES.length;
+    stage.querySelectorAll('.slide').forEach(s => {
+      const i = +s.dataset.idx;
+      s.querySelectorAll('video.clip').forEach(v => {
+        if (i === cur) return;
+        v.pause();
+        if (i !== sigIdx && v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
+      });
+    });
+  }, 600);
+}
+
 SLIDES.forEach((s,i)=>{ const b=document.createElement('button'); b.className='dot'; b.onclick=()=>goto(i); dotsBox.appendChild(b); });
 
 // How many "reveal steps" a slide has (vocab groups or infographic texts).
@@ -2744,6 +2791,7 @@ function goto(i){
   cur=(i+SLIDES.length)%SLIDES.length;
   stage.querySelectorAll('.slide').forEach(s=>s.classList.toggle('active',+s.dataset.idx===cur));
   dotsBox.querySelectorAll('.dot').forEach((d,di)=>d.classList.toggle('active',di===cur));
+  gifsActivar(cur); // LIVIANA
   applyReveal();
 }
 

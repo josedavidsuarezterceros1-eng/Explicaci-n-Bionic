@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bionic-presenter-cache-v3';
+const CACHE_NAME = 'bionic-presenter-cache-v4';
 
 // Recursos críticos para precargar apenas se abre la página
 const PRECACHE_URLS = [
