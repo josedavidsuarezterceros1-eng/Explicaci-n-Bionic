@@ -409,6 +409,72 @@
     font-weight: 800;
   }
 
+  /* ---- Elegir la prueba de vocalización: 4 tarjetas grandes ---- */
+  .slide { --u: min(1cqh, .62cqw); }
+  .stage-wrap { overflow: clip; } /* con «hidden», enfocar un botón podía correr toda la pantalla */
+  .slide.menu-slide { cursor: default; }
+  .menu-title {
+    position: absolute; left: 0; right: 0; top: 5cqh;
+    text-align: center; font-weight: 800; color: #003849;
+    font-size: calc(var(--u) * 8.4); line-height: 1;
+    text-shadow: 0 0 calc(var(--u) * 1) #fdf3df, 0 0 calc(var(--u) * 2) #fdf3df;
+  }
+  .menu-cards {
+    position: absolute; left: 50%; top: 53cqh; transform: translate(-50%, -50%);
+    display: grid; grid-template-columns: repeat(4, calc(var(--u) * 34)); gap: calc(var(--u) * 2.6);
+  }
+  .menu-card {
+    position: relative; display: block; width: 100%; height: calc(var(--u) * 58); padding: 0;
+    background: var(--c); border: 0; border-radius: calc(var(--u) * 4.5);
+    box-shadow: 0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgba(0, 40, 60, .28);
+    text-transform: none; letter-spacing: 0; color: #003849;
+    transition: transform .25s cubic-bezier(.175, .885, .32, 1.275), box-shadow .25s ease;
+  }
+  .menu-card:hover, .menu-card:focus-visible {
+    background: var(--c); transform: translateY(calc(var(--u) * -1.4)) rotate(-1deg);
+    box-shadow: 0 calc(var(--u) * 2.4) calc(var(--u) * 4.5) rgba(0, 40, 60, .34);
+  }
+  .menu-card:active { transform: scale(.97); box-shadow: 0 calc(var(--u) * .6) calc(var(--u) * 1.6) rgba(0, 40, 60, .3); }
+  .menu-card:focus-visible { outline: calc(var(--u) * .7) solid #003849; outline-offset: calc(var(--u) * .7); }
+  .menu-art { position: absolute; inset: 0 0 calc(var(--u) * 17) 0; pointer-events: none; }
+  .menu-art::before { /* suelo donde se para Flynn */
+    content: ''; position: absolute; left: 14%; right: 14%; bottom: calc(var(--u) * .6); height: calc(var(--u) * 3);
+    border-radius: 50%; background: rgba(0, 40, 60, .2);
+  }
+  .menu-art img { position: absolute; left: 50%; bottom: calc(var(--u) * 1.6); transform: translateX(-50%); height: calc(var(--u) * 45); }
+  .menu-art.ancha img { width: 100%; height: auto; }
+  .menu-art.llena { overflow: hidden; border-radius: calc(var(--u) * 4.5) calc(var(--u) * 4.5) 0 0; }
+  .menu-art.llena::before { display: none; }
+  .menu-art.llena img { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
+  .menu-label {
+    position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 17);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .4);
+    background: #fff; border-radius: 0 0 calc(var(--u) * 4.5) calc(var(--u) * 4.5);
+  }
+  .menu-label b { font-family: 'Pangolin', cursive; font-weight: 700; font-size: calc(var(--u) * 3.85); line-height: 1.3; white-space: pre; text-align: center; }
+  .menu-art.llena + .menu-label b { font-size: calc(var(--u) * 5); line-height: 1.1; }
+  .menu-label small { font-weight: 800; font-size: calc(var(--u) * 3.1); line-height: 1.1; color: #c8431a; }
+  .menu-cards.mirar .menu-card { animation: menuMirar .5s ease; }
+  .menu-cards.mirar .menu-card:nth-child(2) { animation-delay: .07s; }
+  .menu-cards.mirar .menu-card:nth-child(3) { animation-delay: .14s; }
+  .menu-cards.mirar .menu-card:nth-child(4) { animation-delay: .21s; }
+  @keyframes menuMirar { 50% { transform: translateY(calc(var(--u) * -2.4)); } }
+  .menu-seguir, .otra-prueba {
+    position: absolute; background: #fff; color: #003849; text-transform: none; letter-spacing: 0; white-space: nowrap;
+  }
+  .menu-seguir:hover, .otra-prueba:hover { background: #fff; }
+  .menu-seguir { right: 2.4cqw; top: 3cqh; font-size: max(13px, calc(var(--u) * 2.5)); }
+  .otra-prueba {
+    top: 1.6cqh; left: 50%; margin-left: calc(var(--ancho) / -2); width: var(--ancho); --ancho: max(92px, calc(var(--u) * 19));
+    padding: 5px 0; font-size: max(11.5px, calc(var(--u) * 2.3)); z-index: 12;
+    opacity: 0; visibility: hidden; transition: opacity .4s ease, transform .12s ease;
+  }
+  .otra-prueba.show { opacity: 1; visibility: visible; }
+  /* El juego ocupa toda la pantalla, por encima de los controles */
+  #juego { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 60; background: #fdf3df; }
+  #juego[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .menu-card, .menu-cards.mirar .menu-card { animation: none; transition: none; } }
+
   /* ---- Requisitos Slide Styles ---- */
   .slide.requisitos-slide {
     background-size: cover;
@@ -709,6 +775,7 @@
     <p>Para disfrutar mejor la experiencia, usa tu dispositivo en posición horizontal.</p>
   </div>
   <div class="stage-wrap" id="stage" title="Haz clic para revelar"></div>
+  <iframe id="juego" title="Juego Run &amp; Learn" allow="autoplay" hidden></iframe>
 
   <div class="controls">
     <button id="prev" title="Anterior">◀</button>
@@ -764,6 +831,9 @@ function makeBionicLogoSVG() {
 const SLIDES = [
   {
     "isCover": true
+  },
+  {
+    "isMenu": true
   },
   {
     "groups": [
@@ -974,22 +1044,22 @@ const SLIDES = [
         "es": "Vaca",
         "img": "image17.gif",
         "i": [
-          2356175,
+          1350000,
           435016,
           1760050,
           2280434
         ],
         "e": [
-          1722975,
-          1566525,
-          2286000,
+          3000000,
+          1155233,
+          1600000,
           347400
         ],
         "s": [
-          1722975,
-          1924904,
-          2286000,
-          704100
+          3000000,
+          1595233,
+          1600000,
+          400000
         ]
       },
       {
@@ -997,22 +1067,22 @@ const SLIDES = [
         "es": "Anteojos",
         "img": "image16.gif",
         "i": [
-          2570657,
-          3317407,
+          1529315,
+          3000000,
           1401420,
           2177800
         ],
         "e": [
-          1649800,
-          3429550,
-          2286000,
+          3000000,
+          3668900,
+          1600000,
           347400
         ],
         "s": [
-          1649800,
-          3787929,
-          2286000,
-          704100
+          3000000,
+          4108900,
+          1600000,
+          400000
         ]
       },
       {
@@ -1020,22 +1090,22 @@ const SLIDES = [
         "es": "Jardín",
         "img": "image15.gif",
         "i": [
-          6117225,
-          3291830,
+          5006963,
+          3038212,
           1486075,
           2101376
         ],
         "e": [
-          5131598,
-          3437666,
-          2286000,
+          6450000,
+          3668900,
+          1600000,
           347400
         ],
         "s": [
-          5131598,
-          3796046,
-          2286000,
-          704100
+          6450000,
+          4108900,
+          1600000,
+          400000
         ]
       },
       {
@@ -1043,22 +1113,22 @@ const SLIDES = [
         "es": "Espejo",
         "img": "image14.gif",
         "i": [
-          6117225,
-          516813,
+          4949225,
+          486323,
           1601550,
           2177820
         ],
         "e": [
-          5131598,
-          1570705,
-          2286000,
+          6450000,
+          1155233,
+          1600000,
           347400
         ],
         "s": [
-          5131598,
-          1929084,
-          2286000,
-          704100
+          6450000,
+          1595233,
+          1600000,
+          400000
         ]
       }
     ],
@@ -1071,6 +1141,9 @@ const SLIDES = [
         1200000
       ]
     }
+  },
+  {
+    "isGame": true
   },
   {
     "isCustom": true,
@@ -2393,6 +2466,50 @@ const dotsBox = document.getElementById('dots');
 let cur = 0;
 const revealed = SLIDES.map(()=>0);
 
+// ── PRUEBAS DE VOCALIZACIÓN ──
+// Se elige UNA en la diapositiva-menú (las 3 de palabras o el juego) y al terminar
+// se sigue directo con la explicación, sin pasar por las otras.
+const MENU_IDX = SLIDES.findIndex(s => s.isMenu);
+const JUEGO_IDX = SLIDES.findIndex(s => s.isGame);
+const TRAS_PRUEBAS = JUEGO_IDX + 1;
+const esPrueba = i => i > MENU_IDX && i < TRAS_PRUEBAS;
+const PRUEBAS = [
+  { idx: MENU_IDX + 1, c: '#16b3c4', img: 'prueba_taza.webp',    t: 'BALL · CUP\nDOOR · CAR',       clase: '' },
+  { idx: MENU_IDX + 2, c: '#fcc80d', img: 'prueba_manzana.webp', t: 'BUGS · APPLE\nBOX · PANTS',    clase: '' },
+  { idx: MENU_IDX + 3, c: '#ff8a5c', img: 'prueba_vaca.webp',    t: 'COW · GLASSES\nGARDEN · MIRROR', clase: 'ancha' },
+  { idx: JUEGO_IDX,    c: '#6cc24a', img: 'prueba_juego.webp',   t: 'RUN & LEARN', s: '¡El juego!',  clase: 'llena' }
+];
+function elegirPrueba(n){
+  const p = PRUEBAS[n]; if (!p) return;
+  revealed[p.idx] = 0; // si ya la hicieron, empieza de nuevo
+  goto(p.idx);
+}
+// Al acercarse a una tarjeta se van bajando sus dibujos, para que no tarden en salir
+function precargarPrueba(i){
+  stage.querySelectorAll(`.slide[data-idx="${i}"] video.clip`).forEach(v => {
+    if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+  });
+}
+// Avanzar en el menú sin elegir no saltea nada: las tarjetas se mueven para que elijan
+function menuMirar(){
+  const c = stage.querySelector('.menu-cards');
+  c.classList.remove('mirar'); void c.offsetWidth; c.classList.add('mirar');
+}
+// El juego vive en su propia página y se carga recién al elegirlo
+const juego = document.getElementById('juego');
+function juegoMostrar(si){
+  if (si === !juego.hidden) return;
+  juego.hidden = !si;
+  if (si) juego.src = 'juego.html'; else juego.removeAttribute('src');
+}
+juego.addEventListener('load', () => { if (!juego.hidden) juego.focus(); });
+window.addEventListener('message', e => {
+  if (e.source !== juego.contentWindow || cur !== JUEGO_IDX || !e.data) return;
+  if (e.data.juegoBionic === 'explicar') goto(TRAS_PRUEBAS);
+  else if (e.data.juegoBionic === 'menu') goto(MENU_IDX);
+  else if (e.data.juegoBionic === 'pantalla') toggleFullscreen();
+});
+
 function place(el, box){ 
   el.style.left=pX(box[0]); 
   el.style.top=pY(box[1]); 
@@ -2437,6 +2554,40 @@ function buildSlide(slide, idx){
     chars.appendChild(charsImg);
     sEl.appendChild(chars);
 
+    stage.appendChild(sEl);
+    return;
+  }
+
+  if (slide.isMenu) {
+    sEl.classList.add('menu-slide');
+    const tit = document.createElement('div');
+    tit.className = 'menu-title'; tit.textContent = '¡Elige tu prueba!';
+    sEl.appendChild(tit);
+    const cards = document.createElement('div');
+    cards.className = 'menu-cards';
+    PRUEBAS.forEach((p, n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'menu-card'; b.style.setProperty('--c', p.c);
+      const art = document.createElement('span'); art.className = 'menu-art ' + p.clase;
+      const im = document.createElement('img'); im.src = 'img/' + p.img; im.alt = ''; art.appendChild(im);
+      const lab = document.createElement('span'); lab.className = 'menu-label';
+      const t = document.createElement('b'); t.textContent = p.t; lab.appendChild(t);
+      if (p.s) { const sm = document.createElement('small'); sm.textContent = p.s; lab.appendChild(sm); }
+      b.append(art, lab);
+      b.onclick = e => { e.stopPropagation(); elegirPrueba(n); };
+      b.onpointerenter = b.onfocus = () => precargarPrueba(p.idx);
+      cards.appendChild(b);
+    });
+    sEl.appendChild(cards);
+    const seg = document.createElement('button');
+    seg.type = 'button'; seg.className = 'menu-seguir'; seg.textContent = 'Seguir con la explicación →';
+    seg.onclick = e => { e.stopPropagation(); goto(TRAS_PRUEBAS); };
+    sEl.appendChild(seg);
+    stage.appendChild(sEl);
+    return;
+  }
+
+  if (slide.isGame) { // el juego se dibuja en #juego, encima de esta diapositiva
     stage.appendChild(sEl);
     return;
   }
@@ -2705,6 +2856,12 @@ function buildSlide(slide, idx){
     gif.addEventListener('click',pron);
   });
 
+  const otra = document.createElement('button');
+  otra.type = 'button'; otra.className = 'otra-prueba'; otra.textContent = 'Otra prueba';
+  if (slide.groups[0].en === 'BUGS') otra.style.left = '45.6%'; // entre las tarjetas de arriba
+  otra.onclick = e => { e.stopPropagation(); goto(MENU_IDX); };
+  sEl.appendChild(otra);
+
   stage.appendChild(sEl);
 }
 
@@ -2724,7 +2881,7 @@ function gifsActivar(idx){
     const p = v.play(); if (p && p.catch) p.catch(() => {});
   });
   const sig = stage.querySelector(`.slide[data-idx="${(idx + 1) % SLIDES.length}"]`);
-  if (sig) sig.querySelectorAll('video.clip').forEach(v => {
+  if (sig && !esPrueba(idx) && idx !== MENU_IDX) sig.querySelectorAll('video.clip').forEach(v => {
     if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
   });
   // Apagar los demás después del fundido (0,45 s), para no dejar un hueco mientras se va
@@ -2759,6 +2916,8 @@ function applyReveal(){
   const revealBtn = document.getElementById('reveal');
   const resetBtn = document.getElementById('reset');
   
+  sEl.querySelectorAll('.otra-prueba').forEach(b => b.classList.toggle('show', revealed[cur] >= slideUnitCount(SLIDES[cur])));
+
   if (SLIDES[cur].isCover) {
     revealBtn.textContent = 'Empezar';
     revealBtn.disabled = false;
@@ -2792,10 +2951,13 @@ function goto(i){
   stage.querySelectorAll('.slide').forEach(s=>s.classList.toggle('active',+s.dataset.idx===cur));
   dotsBox.querySelectorAll('.dot').forEach((d,di)=>d.classList.toggle('active',di===cur));
   gifsActivar(cur); // LIVIANA
+  juegoMostrar(cur === JUEGO_IDX);
   applyReveal();
 }
 
 function revealNext(){
+  if (cur === MENU_IDX) { menuMirar(); return; }
+  if (cur === JUEGO_IDX) { juego.focus(); return; } // del juego se sale con sus botones
   if (SLIDES[cur].isCover) {
     goto(cur + 1);
     return;
@@ -2806,7 +2968,7 @@ function revealNext(){
     applyReveal();
     if(SLIDES[cur].groups) speak(SLIDES[cur].groups[revealed[cur]-1].en);
   } else {
-    goto(cur + 1);
+    goto(esPrueba(cur) ? TRAS_PRUEBAS : cur + 1);
   }
 }
 
@@ -2818,7 +2980,7 @@ function revealPrev(){
     revealed[cur]--; 
     applyReveal();
   } else {
-    goto(cur - 1);
+    goto(esPrueba(cur) || cur === TRAS_PRUEBAS ? MENU_IDX : cur - 1);
   }
 }
 
@@ -2882,6 +3044,9 @@ window.addEventListener('keydown',e=>{
   const tag = (e.target.tagName||'').toUpperCase();
   if (tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return; // Allow typing in form fields
   if (tag==='VIDEO'||tag==='AUDIO') return; // Let the player handle space/arrows
+  // Con una tarjeta o un botón de las pruebas enfocado, Enter y Espacio lo aprietan
+  if ((e.code==='Space'||e.code==='Enter') && e.target.closest && e.target.closest('.menu-slide button, .otra-prueba')) return;
+  if (cur === MENU_IDX && !document.body.classList.contains('edit-mode-active') && /^[1-4]$/.test(e.key)) { e.preventDefault(); elegirPrueba(+e.key - 1); return; }
   if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();revealNext();}
   else if(e.code==='ArrowLeft'){e.preventDefault();revealPrev();}
   else if((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey && !e.altKey){e.preventDefault();toggleFullscreen();}
@@ -3326,7 +3491,8 @@ goto(0);
   console.log("[Cupo Widget] Ready. btn:", btnCheck, "input:", input);
 })();
 
-if ('serviceWorker' in navigator) {
+// En la copia de prueba (localhost) no se guarda nada en el navegador
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
       .then(reg => console.log('Service Worker registrado:', reg.scope))
