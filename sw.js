@@ -4,12 +4,12 @@ const CACHE_NAME = 'bionic-presenter-cache-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './juego.html',
   './_test_widget.js',
   './new_slides.json',
   './scratch.json',
   './img/image2.png',
   './img/image22.png',
-  './img/bg_requisitos.png',
   './img/image2_test.png'
 ];
 
@@ -58,7 +58,7 @@ self.addEventListener('fetch', event => {
         const copy = networkResponse.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         return networkResponse;
-      }).catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
+      }).catch(() => caches.match(event.request).then(r => r || (event.request.url.includes('juego.html') ? Response.error() : caches.match('./index.html'))))
     );
     return;
   }

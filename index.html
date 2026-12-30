@@ -652,122 +652,265 @@
   }
   .portrait-warning h2 { font-size: 2rem; margin-bottom: 0.5rem; }
   .portrait-warning p { font-size: 1.2rem; opacity: 0.9; }
-  @media screen and (orientation: portrait) and (max-width: 768px) {
-    .portrait-warning { display: flex; }
-  }
   @keyframes rotatePhone {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(-90deg); }
   }
+  /* ════ VISTA VERTICAL (para el celular del papá) ════
+     Se prende sola cuando la ventana es alta y angosta (body.vertical). Cada diapositiva
+     lleva adentro un .vert con su versión parada; los textos salen de los mismos SLIDES.
+     --v = 1% del ancho de la pantalla de un celular, sin pasarse del alto. */
+  .vert { display: none; }
+  .ventana-cel { z-index: 20; }
+  body.vertical .slide { --v: min(1cqw, .565cqh); }
+  body.vertical .slide:not(.video-slide) { background: #fdf3df url('img/v_marco.webp') center bottom / 100% auto no-repeat !important; }
+  body.vertical .slide.con-vert > :not(.vert) { display: none !important; }
+  body.vertical .ventana-cel { display: none; }
+  body.vertical .slide.con-vert > .vert {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--v) * 100); margin-left: calc(var(--v) * -50);
+    padding: calc(var(--v) * 5) calc(var(--v) * 5) calc(var(--v) * 13);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--v) * 4);
+    font-size: calc(var(--v) * 4); line-height: 1.25; color: #003849;
+  }
+  .vert .req-item, .vert .item { position: relative; }
+  .vert .req-item { transform: scale(.7) translateY(calc(var(--v) * 5)); }
+  .vert .req-item.show { transform: none; }
+  .vert img { display: block; }
+  .vert .v-tit { font-weight: 800; font-size: calc(var(--v) * 9); line-height: 1.05; text-align: center; }
+  .vert .v-card { background: #fff; border-radius: calc(var(--v) * 4); box-shadow: 0 calc(var(--v) * 1) calc(var(--v) * 3) rgba(0, 40, 60, .24); }
+
+  /* controles: solo lo necesario, para que entren */
+  body.vertical .dots, body.vertical #reset, body.vertical .controls .sep, body.vertical .keyboard-tip { display: none; }
+  body.vertical .controls { bottom: 8px; padding: 5px 12px; }
+
+  /* portada */
+  body.vertical .slide.cover-slide { background-color: #fcc80d !important; }
+  .v-portada { justify-content: space-evenly !important; }
+  .v-logo { position: relative; width: calc(var(--v) * 84); }
+  .v-logo::before { content: ''; position: absolute; inset: calc(var(--v) * -9) calc(var(--v) * -4) calc(var(--v) * 5) calc(var(--v) * -7); background: #f15a29; border-radius: calc(var(--v) * 5); transform: skewX(-12deg) rotate(3deg); }
+  .v-logo svg { position: relative; display: block; width: 100%; filter: drop-shadow(0 6px 10px rgba(0, 56, 73, .3)); }
+  .v-portada > img { width: calc(var(--v) * 99); margin: 0 calc(var(--v) * -5) calc(var(--v) * 30); filter: drop-shadow(0 10px 15px rgba(0, 56, 73, .2)); animation: floatChars 5s ease-in-out infinite alternate; }
+
+  /* elegir la prueba: 2 y 2 */
+  body.vertical .slide.menu-slide { --u: calc(var(--v) * 1.24); }
+  body.vertical .menu-title { top: calc(50cqh - var(--v) * 82); font-size: calc(var(--v) * 11); }
+  body.vertical .menu-cards { top: calc(50cqh - var(--v) * 1); grid-template-columns: repeat(2, calc(var(--u) * 34)); gap: calc(var(--u) * 6.5) calc(var(--u) * 3); }
+  body.vertical .menu-card { height: calc(var(--u) * 48); }
+  body.vertical .menu-label { height: calc(var(--u) * 15); }
+  body.vertical .menu-art { bottom: calc(var(--u) * 15); }
+  body.vertical .menu-art img { height: calc(var(--u) * 36.5); }
+  body.vertical .menu-art.ancha img { height: auto; }
+  body.vertical .menu-art.llena img { height: 100%; }
+  body.vertical .menu-seguir { left: 50%; right: auto; top: calc(50cqh + var(--v) * 68); transform: translateX(-50%); font-size: calc(var(--v) * 4); }
+  /* en pantallas bajas la barra tapaba «Seguir con la explicación»; acá se elige tocando */
+  body.vertical:has(.menu-slide.active) .controls { display: none; }
+  body.vertical .menu-seguir:hover { transform: translateX(-50%) translateY(-2px); }
+
+  /* las 3 pruebas de palabras: mismas tarjetas, 2 y 2, palabra debajo del dibujo */
+  body.vertical .item.gif { left: calc(50% + var(--gx) - var(--v) * 21) !important; top: calc(50cqh + var(--gy)) !important; width: calc(var(--v) * 42) !important; height: calc(var(--v) * 54) !important; border-radius: calc(var(--v) * 5); }
+  body.vertical .item.gif video.clip, body.vertical .item.gif img { object-fit: cover; object-position: 50% 62%; }
+  body.vertical .item.gif video[aria-label="BUGS"] { object-fit: contain; transform: scale(1.24); transform-origin: 50% 88%; }
+  body.vertical .item.word { left: calc(50% + var(--gx) - var(--v) * 23) !important; width: calc(var(--v) * 46) !important; }
+  body.vertical .item.word.en { top: calc(50cqh + var(--gy) + var(--v) * 55) !important; height: calc(var(--v) * 9) !important; font-size: calc(var(--v) * 7.4); }
+  body.vertical .item.word.es { top: calc(50cqh + var(--gy) + var(--v) * 63.5) !important; height: calc(var(--v) * 7) !important; font-size: calc(var(--v) * 5.4); }
+  body.vertical .item[data-group="0"], body.vertical .item[data-group="2"] { --gx: calc(var(--v) * -24); }
+  body.vertical .item[data-group="1"], body.vertical .item[data-group="3"] { --gx: calc(var(--v) * 24); }
+  body.vertical .item[data-group="0"], body.vertical .item[data-group="1"] { --gy: calc(var(--v) * -77); }
+  body.vertical .item[data-group="2"], body.vertical .item[data-group="3"] { --gy: calc(var(--v) * -3); }
+  body.vertical .slide > .decor { display: none; }
+  body.vertical .otra-prueba { left: 50% !important; --ancho: calc(var(--v) * 30); top: calc(50cqh - var(--v) * 87); font-size: calc(var(--v) * 3.6); padding: 3px 0; }
+
+  /* cerebro */
+  body.vertical .slide.s-cerebro { background: linear-gradient(#ffd21c, #fcc400 60%, #f5b400) !important; }
+  .v-cerebro { gap: calc(var(--v) * 3) !important; }
+  .v-lema { text-align: center; font-family: 'Pangolin', cursive; font-size: calc(var(--v) * 6.2); line-height: 1.15; }
+  .v-lema b { color: #a8380c; }
+  .v-lema strong { display: block; margin-top: calc(var(--v) * 2.4); padding: calc(var(--v) * 2) calc(var(--v) * 3) calc(var(--v) * 1.6); font: 800 calc(var(--v) * 9)/1 'Baloo 2', sans-serif; white-space: nowrap; color: #fff; background: #ff8412; border: calc(var(--v) * 1.1) solid #ffe14a; border-radius: calc(var(--v) * 3); box-shadow: 0 calc(var(--v) * 1.2) 0 rgba(90, 50, 0, .55); transform: rotate(-1.5deg); }
+  .v-camino { position: relative; width: calc(var(--v) * 90); height: calc(var(--v) * 66); }
+  .v-camino svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .v-edad { position: absolute; transform: translate(-50%, 0); text-align: center; font-family: 'Pangolin', cursive; font-size: calc(var(--v) * 5); line-height: 1.05; white-space: nowrap; }
+  .v-edad img { margin: 0 auto calc(var(--v) * 1); filter: drop-shadow(0 calc(var(--v) * .8) calc(var(--v) * 1) rgba(90, 50, 0, .3)); }
+  .v-edad b { display: block; font-size: 1.25em; color: #a8380c; }
+  .v-razones { display: flex; align-items: stretch; gap: calc(var(--v) * 3); width: 100%; }
+  .v-razones > img { width: calc(var(--v) * 36); object-fit: cover; object-position: 60% 20%; border-radius: calc(var(--v) * 5); border: calc(var(--v) * 1.1) solid #fff; }
+  .v-razones > div { flex: 1; display: flex; flex-direction: column; gap: calc(var(--v) * 2.6); }
+  .v-razones .v-card { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: calc(var(--v) * 2.4) calc(var(--v) * 3); font-weight: 700; font-size: calc(var(--v) * 4.3); line-height: 1.2; white-space: pre-line; min-height: calc(var(--v) * 15.5); }
+
+  /* requisitos */
+  body.vertical .slide.requisitos-slide { background-color: #66c7ff !important; }
+  .v-requi { gap: 0 !important; }
+  .v-nube { position: relative; width: calc(var(--v) * 84); height: calc(var(--v) * 38); display: grid; place-items: center; }
+  .v-nube::before { content: ''; position: absolute; inset: calc(var(--v) * 3) calc(var(--v) * 2) calc(var(--v) * 6); background: #f15a29; border-radius: calc(var(--v) * 5); transform: skewX(-14deg) rotate(2deg); }
+  .v-nube img { position: absolute; width: calc(var(--v) * 74); left: 50%; top: 50%; transform: translate(-50%, -54%); }
+  .v-nube b { position: relative; font-weight: 800; font-size: calc(var(--v) * 8); transform: translateY(calc(var(--v) * -1)); }
+  .v-fila { width: calc(var(--v) * 90); height: calc(var(--v) * 34); }
+  .vert .v-fila img { position: absolute; object-fit: fill; }
+  .vert .v-fila .c { left: 0; top: 0; width: calc(var(--v) * 36); height: calc(var(--v) * 41.3); top: calc(var(--v) * -3); }
+  .vert .v-fila .b { left: calc(var(--v) * 34); top: calc(var(--v) * 3); width: calc(var(--v) * 56); height: calc(var(--v) * 31); }
+  .v-fila span { position: absolute; display: grid; place-items: center; text-align: center; font-weight: 800; white-space: pre-line; line-height: 1.12; }
+  .v-fila .ct { left: calc(var(--v) * 3); top: calc(var(--v) * 3); width: calc(var(--v) * 30); height: calc(var(--v) * 28); font-size: calc(var(--v) * 5.2); }
+  .v-fila .ct.largo { font-size: calc(var(--v) * 4); }
+  .v-fila .bt { left: calc(var(--v) * 38); top: calc(var(--v) * 3); width: calc(var(--v) * 48); height: calc(var(--v) * 27); color: #fff; font-size: calc(var(--v) * 5.6); }
+  .v-requi > .v-flynn { position: absolute; right: 0; bottom: 0; width: calc(var(--v) * 35); filter: drop-shadow(0 4px 8px rgba(0, 40, 60, .25)); }
+  .v-requi { justify-content: flex-start !important; padding-top: calc((100cqh - var(--v) * 177) / 2 + var(--v) * 2) !important; }
+
+  /* edutainment */
+  body.vertical .slide.s-edu { background: #fcc10d !important; }
+  .v-edu { gap: calc(var(--v) * 6) !important; }
+  .v-edu .v-flyn { color: #a43310; font-size: calc(var(--v) * 14); }
+  .v-edu > .v-foto { width: calc(var(--v) * 100); margin: 0 calc(var(--v) * -5); -webkit-mask: linear-gradient(transparent, #000 10%, #000 86%, transparent); mask: linear-gradient(transparent, #000 10%, #000 86%, transparent); }
+  .v-cuatro { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--v) * 3); width: 100%; }
+  .v-cuatro span { padding: calc(var(--v) * 3) 0 calc(var(--v) * 2.4); text-align: center; border-radius: 99px; color: #fff; font: 700 calc(var(--v) * 6)/1.1 'Pangolin', cursive; background: #0b8fa5; }
+  .v-cuatro span:nth-child(2), .v-cuatro span:nth-child(3) { background: #5b8f0d; }
+  .v-edu .v-frase { padding: calc(var(--v) * 4) calc(var(--v) * 6); font-weight: 800; font-size: calc(var(--v) * 7.4); line-height: 1.12; text-align: center; }
+
+  /* valores */
+  body.vertical .slide.s-valores { background: #fcbf07 !important; }
+  .v-valores { justify-content: flex-start !important; padding-top: 0 !important; gap: calc(var(--v) * 1) !important; }
+  .v-valores > .v-foto { width: 100cqw; height: calc(100cqh - var(--v) * 122); min-height: calc(var(--v) * 45); max-height: calc(var(--v) * 84); object-fit: cover; object-position: 50% 12%; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .v-valores .v-tit { color: #b30000; font-size: calc(var(--v) * 11); margin-bottom: calc(var(--v) * 2); }
+  .vert .v-valores-barras { width: calc(var(--v) * 76); height: auto; }
+
+  /* los 7 libros */
+  body.vertical .slide.s-libro { background: var(--fondo) 0 50% / cover no-repeat !important; }
+  .v-libro { gap: calc(var(--v) * 3) !important; color: #fff !important; }
+  .vert.v-libro .v-dib { height: calc(var(--v) * 54); width: 100%; }
+  .vert.v-libro .v-dib img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 calc(var(--v) * 1.4) calc(var(--v) * 2) rgba(0, 0, 0, .28)); }
+  .v-libro .v-tit { padding: calc(var(--v) * 2) calc(var(--v) * 6) calc(var(--v) * 1.4); border-radius: 99px; background: rgba(0, 0, 0, .28); font-size: calc(var(--v) * 8); }
+  .v-libro .v-txt { padding: calc(var(--v) * 4) calc(var(--v) * 4.6); border-radius: calc(var(--v) * 4); background: rgba(0, 0, 0, .3); white-space: pre-line; font-weight: 700; font-size: calc(var(--v) * 4.1); line-height: 1.29; }
+
+  /* bionic camp */
+  body.vertical .slide.s-camp { background-color: #fc9c0c !important; }
+  .v-camp { gap: calc(var(--v) * 1.9) !important; padding: calc(var(--v) * 2) calc(var(--v) * 3.5) calc(var(--v) * 11) !important; }
+  .v-campt { display: flex; align-items: center; justify-content: center; gap: calc(var(--v) * 2); width: 100%; }
+  .v-campt img { width: calc(var(--v) * 19); }
+  .v-campt b { font: 900 calc(var(--v) * 9.6)/1 'Pangolin', cursive; color: #e00000; text-align: center; transform: rotate(-4deg); paint-order: stroke; -webkit-text-stroke: calc(var(--v) * 2) #fff; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .3)); }
+  .v-paso { width: 100%; min-height: calc(var(--v) * 12); display: flex; align-items: center; gap: calc(var(--v) * 2.4); padding: calc(var(--v) * 1.1) calc(var(--v) * 3); border: calc(var(--v) * .8) solid #ea5c13; border-radius: calc(var(--v) * 6); background: var(--c); }
+  .v-paso b { flex: 0 0 calc(var(--v) * 23); font-weight: 800; font-size: calc(var(--v) * 5); line-height: 1.02; color: #c23a0c; text-align: center; }
+  .v-paso span { font-weight: 700; font-size: calc(var(--v) * 3.6); line-height: 1.16; color: #222; }
+  .v-horas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--v) * 2.4); width: 100%; }
+  .v-horas > div { overflow: hidden; text-align: center; font-weight: 700; font-size: calc(var(--v) * 3.9); line-height: 1.24; white-space: pre-line; padding-bottom: calc(var(--v) * 1.4); }
+  .v-horas h4 { margin: 0 0 calc(var(--v) * 1); padding: calc(var(--v) * 1.4) 0 calc(var(--v) * 1); background: #0e90ad; color: #fff; font-weight: 800; font-size: calc(var(--v) * 4); line-height: 1.05; }
+  .v-horas .f { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--v) * 1.4); font-weight: 800; color: #003849; padding: 0 calc(var(--v) * 1.6); line-height: 1.1; }
+  .v-horas .f em { font-style: normal; color: #d01818; font-size: 1.25em; }
+  .v-meses { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .v-meses span { text-align: center; font-weight: 800; font-size: calc(var(--v) * 3.8); line-height: 1.05; padding: calc(var(--v) * 1.4) calc(var(--v) * 1); }
+  .v-meses span + span { border-left: calc(var(--v) * .5) solid #f3dfb4; }
+  .v-meses em { display: block; font-style: normal; color: #d01818; font-size: calc(var(--v) * 6.6); line-height: 1; }
+
+  /* video */
+  body.vertical .slide.video-slide { background: #fdf3df url('img/v_marco.webp') center bottom / 100% auto no-repeat !important; }
+  body.vertical .video-slide video { inset: auto !important; left: 0 !important; top: 50% !important; width: 100% !important; height: auto !important; max-height: 78cqh; aspect-ratio: 16 / 9; transform: translateY(-62%); background: #000; box-shadow: 0 8px 24px rgba(0, 40, 60, .3); }
+
+  /* repaso */
+  body.vertical .slide.s-repaso { background-color: #fcc80d !important; }
+  .v-repaso { padding: calc(var(--v) * 2) calc(var(--v) * 3) calc(var(--v) * 11) !important; }
+  .v-repaso .v-foto { width: calc(var(--v) * 92); border-radius: calc(var(--v) * 4); box-shadow: 0 calc(var(--v) * 1) calc(var(--v) * 3) rgba(0, 40, 60, .24); }
+  .v-repaso .req-item { display: flex; flex-direction: column; align-items: center; gap: calc(var(--v) * 2.4); width: 100%; }
+  .vert .v-repaso-barras { width: calc(var(--v) * 40); height: auto; }
+
+  /* inversión */
+  body.vertical .slide.s-inversion { background-color: #fcc80d !important; }
+  .v-inv { gap: calc(var(--v) * 2.4) !important; padding-top: calc(var(--v) * 2) !important; padding-bottom: calc(var(--v) * 11) !important; }
+  .v-inv > .v-logoinv { width: calc(var(--v) * 32); height: calc(var(--v) * 12); }
+  .v-logoinv svg { width: 100%; height: 100%; }
+  .v-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--v) * 3); width: calc(var(--v) * 94); }
+  .v-cols > div { display: flex; flex-direction: column; gap: calc(var(--v) * 1.3); }
+  .v-cols .h { background: #1a86ab; color: #fff; font-weight: 800; font-size: calc(var(--v) * 5.6); text-align: center; padding: calc(var(--v) * 1.8) 0 calc(var(--v) * 1.2); border-radius: calc(var(--v) * 1.6); }
+  .v-cols .i { flex: 1 1 0; display: grid; place-items: center; text-align: center; white-space: pre-line; border-radius: calc(var(--v) * 1.8); font-weight: 700; font-size: calc(var(--v) * 4.3); line-height: 1.12; padding: 0 calc(var(--v) * 1); min-height: calc(var(--v) * 5.6); box-shadow: 0 2px 5px rgba(0, 40, 60, .2); }
+  .v-cols .i.fuerte { font-weight: 800; }
+  .v-cols .i[data-group="19"] { font-size: calc(var(--v) * 3.7); }
+  .v-precio { position: relative; justify-self: center; align-self: center; padding: calc(var(--v) * 1.6) calc(var(--v) * 4) calc(var(--v) * 1); background: #fff; border: calc(var(--v) * .8) solid #fc5c65; font-weight: 800; color: #111; text-align: center; white-space: nowrap; font-size: calc(var(--v) * 7); line-height: 1; }
+  .v-precio.grande { font-size: calc(var(--v) * 10); padding: calc(var(--v) * 1.6) calc(var(--v) * 7) calc(var(--v) * 1.2); }
+  .vert .v-precio .x { position: absolute; inset: 0; }
+  .v-precio .x::before, .v-precio .x::after { content: ''; position: absolute; left: -4%; right: -4%; top: calc(50% - var(--v) * .55); height: calc(var(--v) * 1.1); background: #e00000; border-radius: 9px; transform: rotate(var(--g)); }
+  .v-precio .x::before { --g: 13deg; } .v-precio .x::after { --g: -13deg; }
+  .v-inv { justify-content: flex-start !important; padding-top: calc((100cqh - var(--v) * 177) / 2 + var(--v) * 3) !important; }
+  .slide:not([data-momento="1"]) .v-cols, .slide[data-momento="1"] .v-vale, .slide:not([data-momento="4"]) .v-planes { display: none !important; }
+  .v-cols { height: calc(var(--v) * 146); }
+  .v-vale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--v) * 7) calc(var(--v) * 4); width: calc(var(--v) * 90); justify-items: center; animation: vEntra .5s ease; }
+  @keyframes vEntra { from { opacity: 0; transform: translateY(calc(var(--v) * 4)); } }
+  .v-vale > .grande { grid-column: 1 / 3; margin-top: calc(var(--v) * 3); font-size: calc(var(--v) * 14); }
+  .v-parte { position: relative; width: 100%; padding: 0 calc(var(--v) * 2) calc(var(--v) * 5); display: flex; flex-direction: column; align-items: center; gap: calc(var(--v) * 4); transition: filter .5s ease, transform .5s ease, box-shadow .5s ease; }
+  .v-parte > b { align-self: stretch; margin: 0 calc(var(--v) * -2); padding: calc(var(--v) * 2.6) 0 calc(var(--v) * 1.8); border-radius: calc(var(--v) * 4) calc(var(--v) * 4) 0 0; background: #1a86ab; color: #fff; text-align: center; font-weight: 800; font-size: calc(var(--v) * 6.6); line-height: 1; }
+  .v-parte ul { flex: 1; list-style: none; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--v) * 3); text-align: center; font-weight: 700; font-size: calc(var(--v) * 4.5); line-height: 1.15; }
+  .v-parte .v-precio { font-size: calc(var(--v) * 7); padding-left: calc(var(--v) * 3); padding-right: calc(var(--v) * 3); }
+  .v-parte > .x { position: absolute !important; inset: 0; z-index: 2; }
+  .v-parte > .x::before, .v-parte > .x::after { content: ''; position: absolute; left: -8%; right: -8%; top: calc(50% - var(--v) * .8); height: calc(var(--v) * 1.6); background: #e00000; border-radius: 9px; transform: rotate(52deg); }
+  .v-parte > .x::after { transform: rotate(-52deg); }
+  .slide[data-momento="3"] .aca > :not(.x):not(em), .slide[data-momento="4"] .aca > :not(.x):not(em) { filter: grayscale(1); opacity: .62; }
+  .slide[data-momento="3"] .mat, .slide[data-momento="4"] .mat { box-shadow: 0 0 0 calc(var(--v) * 1.3) #17806f, 0 calc(var(--v) * 2) calc(var(--v) * 5) rgba(0, 40, 60, .35); }
+  .v-solo { grid-column: 1 / 3; padding: calc(var(--v) * 2.4) calc(var(--v) * 6) calc(var(--v) * 1.7); background: #17806f; color: #fff; border-radius: calc(var(--v) * 4); font-weight: 700; font-size: calc(var(--v) * 5.6); line-height: 1.1; text-align: center; }
+  .slide:not([data-momento="3"]) .v-solo { visibility: hidden; }
+  .slide[data-momento="2"] .v-vale, .slide[data-momento="3"] .v-vale { row-gap: calc(var(--v) * 5); }
+  /* momento 4: lo anterior se achica y mandan los planes */
+  .slide[data-momento="4"] .v-vale { gap: calc(var(--v) * 6.5) calc(var(--v) * 4); animation: none; }
+  .slide[data-momento="4"] .v-vale > .grande, .slide[data-momento="4"] .v-parte ul { display: none; }
+  .slide[data-momento="4"] .v-parte { gap: calc(var(--v) * 3); padding-bottom: calc(var(--v) * 3); }
+  .slide[data-momento="4"] .v-parte > b { font-size: calc(var(--v) * 5.6); }
+  .slide[data-momento="4"] .v-parte > .x::before { left: -8%; right: -8%; transform: rotate(27deg); } .slide[data-momento="4"] .v-parte > .x::after { left: -8%; right: -8%; transform: rotate(-27deg); }
+  .slide[data-momento="4"] .v-solo { display: none; }
+  .vert .v-planes { display: grid; grid-template-columns: 1.35fr 1.1fr .75fr 1.4fr; gap: calc(var(--v) * 5) calc(var(--v) * 1.6); width: calc(var(--v) * 90); margin-top: calc(var(--v) * 11); }
+  .v-planes > span { text-align: center; font-weight: 800; font-size: calc(var(--v) * 4.4); line-height: 1; }
+  .v-planes > div { display: grid; place-items: center; min-height: calc(var(--v) * 19); background: #fff; border: calc(var(--v) * .7) solid #1a86ab; border-radius: calc(var(--v) * 2.4); font-weight: 800; color: #111; font-size: calc(var(--v) * 6.6); line-height: 1; padding-top: calc(var(--v) * .8); }
+  .v-planes > .n { background: #1a86ab; border-color: #1a86ab; color: #fff; font-size: calc(var(--v) * 5.6); }
+  .v-planes > .mes { font-size: calc(var(--v) * 8.8); }
+  .v-planes > .todo { grid-column: 2 / 5; display: flex; justify-content: center; align-items: center; gap: calc(var(--v) * 2.4); font-size: calc(var(--v) * 7.6); }
+  .v-planes small { font-size: .55em; }
+  .v-inv > .v-mat { position: absolute; z-index: 5; left: calc(var(--v) * 3); width: calc(var(--v) * 94); top: 50%; margin-top: calc(var(--v) * -44); }
+  .v-mat img { width: 100%; height: auto; border-radius: calc(var(--v) * 4); border: calc(var(--v) * 1.2) solid #fff; box-shadow: 0 calc(var(--v) * 2) calc(var(--v) * 6) rgba(0, 40, 60, .45); }
+
   /* ─── CUPO WIDGET ─── */
-  .cupo-widget {
-    --bg-main: #fdf3df;
-    --bg-card: rgba(255,255,255,0.85);
-    --border-color: #fcc80d;
-    --text-main: #003849;
-    --text-muted: #16b3c4;
-    --accent-cyan: #ff6b4a;
-    --accent-amber: #fcc80d;
-    --accent-green: #2ec4b6;
-    --accent-red: #e94326;
+  .cupo-widget { --k: min(1vw, .8vh); display: none; position: fixed; inset: 0; z-index: 9999; overflow: hidden auto; padding: calc(var(--k) * 3); background: #eef2f4; font-family: 'Baloo 2', sans-serif; color: #003849; }
+  .cupo-caja { position: relative; margin: auto; width: min(100%, calc(var(--k) * 96)); padding: calc(var(--k) * 8) calc(var(--k) * 5) calc(var(--k) * 5); display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * 3); background: #fff; border: 1px solid #cfdadd; border-radius: calc(var(--k) * 2); text-align: center; line-height: 1.12; }
+  body:not(.vertical) .cupo-caja { width: min(100%, calc(var(--k) * 124)); }
+  .cupo-caja > * { animation: cupoEntra .4s ease both; }
+  @keyframes cupoEntra { from { opacity: 0; transform: translateY(12px); } }
+  .cupo-caja h2 { margin: 0; font-size: calc(var(--k) * 6.2); font-weight: 700; line-height: 1.05; }
+  .cupo-caja p { margin: 0; font-size: calc(var(--k) * 4.6); font-weight: 600; }
+  .cupo-caja button { font: 700 calc(var(--k) * 5.2)/1 'Baloo 2', sans-serif; padding: calc(var(--k) * 3.8) calc(var(--k) * 4) calc(var(--k) * 3); border: 0; border-radius: calc(var(--k) * 3); box-shadow: none; text-transform: none; letter-spacing: 0; white-space: nowrap; min-width: 0; cursor: pointer; background: #1a86ab; color: #fff; }
+  .cupo-caja button:active { transform: scale(.97); }
+  .cupo-caja button.cupo-x { position: absolute; z-index: 1; right: calc(var(--k) * 2); top: calc(var(--k) * 2); padding: calc(var(--k) * 2); background: none; color: #8aa3aa; font-size: calc(var(--k) * 5); }
+  .cupo-caja .cupo-ok { width: 100%; border-radius: calc(var(--k) * 1.6); }
+  .cupo-caja .cupo-dato { font-size: calc(var(--k) * 4.1); color: #4d6c75; }
+  .cupo-req { width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: r; text-align: left; border-top: 1px solid #cfdadd; }
+  .cupo-req li { counter-increment: r; display: grid; grid-template-columns: calc(var(--k) * 8) 1fr; padding: calc(var(--k) * 3) 0 calc(var(--k) * 2.4); border-bottom: 1px solid #cfdadd; }
+  .cupo-req li::before { content: counter(r) '.'; font-size: calc(var(--k) * 5.4); font-weight: 700; color: #1a86ab; line-height: 1.05; }
+  .cupo-req b { display: block; font-size: calc(var(--k) * 5.4); font-weight: 700; line-height: 1.05; }
+  .cupo-req span { font-size: calc(var(--k) * 4.3); font-weight: 500; color: #35565f; }
+  .cupo-planes { width: 100%; display: grid; grid-template-columns: 1.3fr 1fr .8fr 1.2fr; border-top: 1px solid #cfdadd; }
+  .cupo-planes > * { padding: calc(var(--k) * 3.4) 0 calc(var(--k) * 2.6); border-bottom: 1px solid #cfdadd; line-height: 1; }
+  .cupo-planes span { padding: calc(var(--k) * 2.6) 0 calc(var(--k) * 1.6); font-size: calc(var(--k) * 4); font-weight: 600; color: #4d6c75; }
+  .cupo-planes div { font-size: calc(var(--k) * 5.6); font-weight: 600; }
+  .cupo-planes .n { text-align: left; font-weight: 700; }
+  .cupo-planes .mes, .cupo-planes .todo { font-weight: 800; font-size: calc(var(--k) * 6.4); }
+  .cupo-planes .todo { grid-column: 2 / 5; text-align: right; padding-right: calc(var(--k) * 4); }
+  .cupo-planes small { font-size: .65em; }
+  #cupo-input { width: calc(var(--k) * 52); padding: calc(var(--k) * 3) 0 calc(var(--k) * 2); border: calc(var(--k) * .7) solid #1a86ab; border-radius: calc(var(--k) * 3); font: 800 calc(var(--k) * 12)/1 'Baloo 2', sans-serif; letter-spacing: .25em; text-indent: .25em; text-align: center; color: #003849; outline: none; }
+  .cupo-caja .cupo-error { color: #c62814; min-height: 1.2em; }
+  #timer-count { font-weight: 800; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .cupo-caja > * { animation: none; } }
 
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 28px 24px;
-    width: 42%;
-    max-width: 520px;
-    font-family: 'Baloo 2', sans-serif;
-    background: var(--bg-main);
-    border: 3px solid var(--border-color);
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,56,73,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
-    position: fixed;
-    top: 5%;
-    left: 2%;
-    z-index: 9999;
-    max-height: 90vh;
-    overflow-y: auto;
-    animation: cupoSlideIn 0.5s cubic-bezier(0.16,1,0.3,1);
-  }
-  @keyframes cupoSlideIn { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+  /* despedida: sin ningún precio a la vista */
+  .cierre-slide { --c: min(1cqw, 1.5cqh); background: #fcc80d url('img/image22.png') center / cover no-repeat; overflow: hidden; }
+  body.vertical .cierre-slide { --c: min(1.7cqw, 1cqh); }
+  .cierre-slide > * { position: absolute; left: 50%; translate: -50% 0; }
+  .cierre-logo { top: 5cqh; width: calc(var(--c) * 24); height: calc(var(--c) * 8.6); cursor: default; }
+  .cierre-logo svg { width: 100%; height: 100%; }
+  .cierre-slide h2 { top: 21cqh; width: 96%; margin: 0; text-align: center; font: 800 calc(var(--c) * 7)/1 'Baloo 2', sans-serif; color: #003849; }
+  .cierre-pregunta { top: 36cqh; padding: calc(var(--c) * 2.2) calc(var(--c) * 4) calc(var(--c) * 1.6); max-width: 92%; width: max-content; background: #fff; border-radius: calc(var(--c) * 2.4); box-shadow: 0 calc(var(--c) * .6) calc(var(--c) * 2) rgba(0, 40, 60, .22); text-align: center; font: 700 calc(var(--c) * 4)/1.12 'Baloo 2', sans-serif; color: #003849; }
+  .cierre-pregunta b { color: #17806f; }
+  .cierre-ninos { bottom: 1cqh; height: 45cqh; max-width: 96%; object-fit: contain; object-position: bottom; pointer-events: none; }
+  body.vertical .cierre-slide h2 { top: 20cqh; }
+  body.vertical .cierre-pregunta { top: 38cqh; width: 86%; }
+  body.vertical .cierre-ninos { height: 42cqh; }
 
-  .cupo-header { display:flex; align-items:center; gap:10px; }
-  .cupo-header h2 { margin:0; color:var(--accent-cyan); font-size:20px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
-  .cupo-input-group { display:flex; gap:10px; width:100%; }
 
-  #cupo-input {
-    flex:1; padding:12px 16px; font-size:15px; border-radius:12px;
-    border:2px solid #bcd3d9; background:#fff; color:var(--text-main);
-    outline:none; font-family:'Baloo 2',sans-serif; font-weight:600;
-    transition: border-color 0.2s;
-  }
-  #cupo-input:focus { border-color:var(--accent-cyan); box-shadow:0 0 0 3px rgba(255,107,74,0.15); }
-
-  .cupo-widget .btn {
-    padding:10px 18px; border:none; border-radius:10px; font-size:14px;
-    font-weight:800; cursor:pointer; font-family:'Baloo 2',sans-serif;
-    text-transform:uppercase; letter-spacing:0.5px; transition:all 0.2s;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .cupo-widget .btn:active { transform:scale(0.96); }
-  .cupo-widget .btn-primary { background:var(--accent-cyan); color:#fff; box-shadow:0 4px 0 #b33920; }
-  .cupo-widget .btn-primary:hover { background:#e55a38; }
-  .cupo-widget .btn-primary:active { box-shadow:none; transform:translateY(3px); }
-  .cupo-widget .btn-success { background:var(--accent-green); color:#fff; flex:1; box-shadow:0 4px 0 #1b8a7f; }
-  .cupo-widget .btn-success:active { box-shadow:none; transform:translateY(3px); }
-  .cupo-widget .btn-danger { background:#fff; color:var(--accent-red); border:2px solid var(--accent-red); flex:1; }
-  .cupo-widget .btn-danger:hover { background:rgba(233,67,38,0.08); }
-  .cupo-widget .btn-pulse { animation:cupoPulse 2s infinite; }
-  @keyframes cupoPulse { 0%{box-shadow:0 0 0 0 rgba(255,107,74,.6)} 70%{box-shadow:0 0 0 12px rgba(255,107,74,0)} 100%{box-shadow:0 0 0 0 rgba(255,107,74,0)} }
-
-  .cupo-result-card {
-    width:100%; background:var(--bg-card); border:2px solid var(--border-color);
-    border-radius:14px; padding:18px; backdrop-filter:blur(4px);
-    animation:cupoSlideIn 0.35s cubic-bezier(0.16,1,0.3,1);
-  }
-  .plan-list { margin:12px 0 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
-  .plan-list li {
-    background:#fffbf0; padding:10px 14px; border-radius:8px;
-    border-left:4px solid var(--accent-cyan); color:var(--text-main);
-    font-size:13px; display:flex; justify-content:space-between; align-items:center;
-    transition:transform 0.2s;
-  }
-  .plan-list li:hover { transform:translateX(3px); }
-  .plan-list li b { color:var(--accent-cyan); font-size:14px; font-weight:800; }
-
-  .timer-container { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; animation:cupoFadeIn .5s ease; }
-  @keyframes cupoFadeIn { from{opacity:0} to{opacity:1} }
-  .timer-label { color:var(--text-muted); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
-  .timer-count { font-size:58px; font-weight:800; color:var(--text-main); font-family:monospace; line-height:1; }
-  .action-buttons { display:flex; gap:12px; width:100%; margin-top:8px; }
-  .timer-alert { animation:cupoPulseRed 1s infinite ease-in-out; }
-  @keyframes cupoPulseRed { 0%,100%{color:var(--text-main)} 50%{color:var(--accent-red);text-shadow:0 0 20px rgba(233,67,38,.5);transform:scale(1.03)} }
+  .slide[data-momento="4"] .req-item[data-group="26"], .slide[data-momento="4"] .req-item[data-group="27"], .slide[data-momento="4"] .req-item[data-group="28"] { cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="cupo-widget">
-  <div class="cupo-header">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-    <h2>CUPOS ESPECIALES</h2>
-  </div>
-  <div class="cupo-input-group">
-    <input id="cupo-input" type="text" placeholder="Ingresa tu código de acceso..." autocomplete="off">
-    <button id="cupo-btn" class="btn btn-primary">Consultar cupo</button>
-  </div>
-  <div id="cupo-result" class="cupo-result-card" style="display:none;"></div>
-  <div id="timer-box" class="timer-container" style="display:none;">
-    <div id="timer-label" class="timer-label">Tiempo restante para confirmar:</div>
-    <div id="timer-count" class="timer-count">15:00</div>
-    <div id="action-buttons" class="action-buttons" style="display:none;">
-      <button id="btn-reject" class="btn btn-danger">RECHAZAR</button>
-      <button id="btn-accept" class="btn btn-success">ACEPTAR</button>
-    </div>
-    <button id="btn-confirm" class="btn btn-primary btn-pulse" style="display:none; width:100%; margin-top:10px;">CONFIRMAR DEPOSITO</button>
-  </div>
-  </div>
-</div>
+<div class="cupo-widget"><div class="cupo-caja" id="cupo-caja"></div></div>
 
   <div class="portrait-warning">
     <div class="icon">📱</div>
@@ -2254,7 +2397,7 @@ const SLIDES = [
         "revealGroup": 17
       },
       {
-        "t": "<div style=\"background:white; border-radius:0.5em; padding: 0.2em; text-align:center; box-shadow: 0 0.2em 0.3em rgba(0,0,0,0.2); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-family: 'Comic Sans MS', 'Pangolin', cursive; font-weight: 800; color: #333; line-height: 1.2;\">1 MOCHILA</div>",
+        "t": "<div style=\"background:white; border-radius:0.5em; padding: 0.2em; text-align:center; box-shadow: 0 0.2em 0.3em rgba(0,0,0,0.2); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; font-family: 'Comic Sans MS', 'Pangolin', cursive; font-weight: 800; color: #333; line-height: 1.2;\">1 MOCHILA <span style=\"color:#d01818\">&nbsp;¡de regalo!</span></div>",
         "p": [
           6600000,
           4750000,
@@ -2285,7 +2428,7 @@ const SLIDES = [
           1500000,
           600000
         ],
-        "size": "6.51cqh",
+        "size": "5cqh",
         "reveal": true,
         "revealGroup": 22
       },
@@ -2297,7 +2440,7 @@ const SLIDES = [
           2043108,
           733257
         ],
-        "size": "10.21cqh",
+        "size": "7.4cqh",
         "reveal": true,
         "revealGroup": 21
       },
@@ -2325,6 +2468,17 @@ const SLIDES = [
         "revealGroup": 25
       },
       {
+        "t": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" style=\"width:100%; height:100%; filter: drop-shadow(0.1em 0.2em 0.2em rgba(0,0,0,0.5));\"><line x1=\"3\" y1=\"4\" x2=\"97\" y2=\"96\" stroke=\"#e60000\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"3\" y1=\"96\" x2=\"97\" y2=\"4\" stroke=\"#e60000\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+        "p": [
+          130000,
+          960000,
+          2580000,
+          4600000
+        ],
+        "reveal": true,
+        "revealGroup": 25
+      },
+      {
         "t": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" style=\"width:100%; height:100%; filter: drop-shadow(0.1em 0.2em 0.2em rgba(0,0,0,0.5));\"><line x1=\"0\" y1=\"20\" x2=\"100\" y2=\"80\" stroke=\"#e60000\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"80\" x2=\"100\" y2=\"20\" stroke=\"#e60000\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
         "p": [
           3363938,
@@ -2336,7 +2490,7 @@ const SLIDES = [
         "revealGroup": 24
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">CORTO</div>",
+        "t": "<div style=\"background:#1a86ab; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#fff; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">Corto</div>",
         "p": [
           3714205,
           2743770,
@@ -2348,7 +2502,7 @@ const SLIDES = [
         "revealGroup": 26
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">14,000</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">14.000</div>",
         "p": [
           4999180,
           2680572,
@@ -2360,7 +2514,7 @@ const SLIDES = [
         "revealGroup": 35
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">4400</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">4400</div>",
         "p": [
           2801228,
           3445825,
@@ -2372,7 +2526,7 @@ const SLIDES = [
         "revealGroup": 31
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">MEDIANO</div>",
+        "t": "<div style=\"background:#1a86ab; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#fff; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">Mediano</div>",
         "p": [
           3700824,
           3436797,
@@ -2384,7 +2538,7 @@ const SLIDES = [
         "revealGroup": 27
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">6</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">6</div>",
         "p": [
           4791666,
           3427771,
@@ -2396,7 +2550,7 @@ const SLIDES = [
         "revealGroup": 29
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">2100</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">2100</div>",
         "p": [
           5371587,
           3445827,
@@ -2408,7 +2562,7 @@ const SLIDES = [
         "revealGroup": 32
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">4000</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">4000</div>",
         "p": [
           2807921,
           4111780,
@@ -2420,7 +2574,7 @@ const SLIDES = [
         "revealGroup": 33
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">LARGO</div>",
+        "t": "<div style=\"background:#1a86ab; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#fff; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">Largo</div>",
         "p": [
           3700826,
           4129837,
@@ -2432,7 +2586,7 @@ const SLIDES = [
         "revealGroup": 28
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">8</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">8</div>",
         "p": [
           4831831,
           4120808,
@@ -2444,7 +2598,7 @@ const SLIDES = [
         "revealGroup": 30
       },
       {
-        "t": "<div style=\"background:white; border:0.1em solid #fc5c65; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">1700</div>",
+        "t": "<div style=\"background:white; border:0.1em solid #1a86ab; border-radius:0.5em; font-family:'Baloo 2', sans-serif; color:#000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; font-weight:600; box-shadow: 0 0.1em 0.2em rgba(0,0,0,0.2);\">1700</div>",
         "p": [
           5371587,
           4102751,
@@ -2456,6 +2610,9 @@ const SLIDES = [
         "revealGroup": 34
       }
     ]
+  },
+  {
+    "isCierre": true
   }
 ];
 
@@ -2587,6 +2744,14 @@ function buildSlide(slide, idx){
     return;
   }
 
+  if (slide.isCierre) { // la despedida: sin precios, para que el papá conteste tranquilo
+    sEl.classList.add('cierre-slide');
+    sEl.innerHTML = `<div class="cierre-logo custom-img">${makeBionicLogoSVG()}</div><h2>¡Gracias por su tiempo!</h2>
+      <div class="cierre-pregunta">¿Qué <b>dos cosas</b> les gustaron más del programa?</div><img class="cierre-ninos" src="img/image1.png" alt="">`;
+    stage.appendChild(sEl);
+    return;
+  }
+
   if (slide.isGame) { // el juego se dibuja en #juego, encima de esta diapositiva
     stage.appendChild(sEl);
     return;
@@ -2628,6 +2793,11 @@ function buildSlide(slide, idx){
     
     // Evitar que el clic en el video avance la diapositiva
     vid.addEventListener('click', e => e.stopPropagation());
+    vid.addEventListener('ended', () => vid.blur());
+    // arrastrar la barra del video no es deslizar la diapositiva
+    const enBarra = e => { const r = vid.getBoundingClientRect(); if (e.changedTouches[0].clientY > r.bottom - 80) vid.dataset.barra = 1; };
+    vid.addEventListener('touchstart', e => { delete vid.dataset.barra; enBarra(e); }, { passive: true });
+    vid.addEventListener('touchend', e => { if (vid.dataset.barra) e.stopPropagation(); }, { passive: true });
     
     sEl.appendChild(vid);
     stage.appendChild(sEl);
@@ -2867,6 +3037,105 @@ function buildSlide(slide, idx){
 
 SLIDES.forEach(buildSlide);
 
+// ════ VISTA VERTICAL (para el celular del papá) ════
+// Meet manda la forma de la ventana que se comparte: con una alta y angosta, el celular
+// del papá se llena sin franjas negras. Acá se arma la versión parada de cada diapositiva
+// que no se acomoda solo con estilos. Los textos y los precios se leen de SLIDES.
+const vTexto = h => { const d = document.createElement('div'); d.innerHTML = String(h || '').replace(/<br\s*\/?>/gi, '\n'); return d.textContent.trim(); };
+const vEsc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const vDe = (s, g) => { const t = (s.texts || []).find(x => x.revealGroup === g); return t ? vEsc(vTexto(t.t)) : ''; };
+const V_ARMAR = [
+  [s => s.isCover, 'portada', () => `<div class="v-logo">${makeBionicLogoSVG()}</div><img src="img/image1.png" alt="">`],
+  [s => s.bg === 'image20_hd.png', 'cerebro', s => `
+    <div class="v-lema">La niñez es el <b>MEJOR MOMENTO</b> para que<strong>APRENDAN INGLÉS</strong></div>
+    <div class="v-camino"><svg viewBox="0 0 90 66" fill="none" aria-hidden="true">
+      <path d="M12 60C22 66 26 50 34 54S46 56 56 47S68 48 78 39" stroke="#ff9412" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M12 60C22 66 26 50 34 54S46 56 56 47S68 48 78 39" stroke="#20292e" stroke-width=".9" stroke-linecap="round"/>
+      ${[[12, 60, '#ff9412'], [34, 54, '#111'], [56, 47, '#fff'], [78, 39, '#ee2f12']].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="4.2" fill="#ffd21c" stroke="#111" stroke-width=".7" stroke-dasharray="1.6 1.1"/><circle cx="${c[0]}" cy="${c[1]}" r="2.5" fill="${c[2]}"/>`).join('')}</svg>
+      ${[[12, 60, 9, '18 MESES', '25%'], [34, 54, 12.5, '3 AÑOS', '50%'], [56, 47, 17, '6 AÑOS', '75%'], [78, 39, 21, '10 AÑOS', '90%']].map(e => `<div class="v-edad" style="left:calc(var(--v)*${e[0]});bottom:calc(var(--v)*${66 - e[1] + 5})"><img src="img/v_cerebro.webp" alt="" style="width:calc(var(--v)*${e[2]})">${e[3]}<b>${e[4]}</b></div>`).join('')}
+    </div>
+    <div class="v-razones"><img src="img/v_nina.webp" alt=""><div>${[0, 1, 2].map(g => `<div class="v-card req-item" data-group="${g}">${vDe(s, g).replace(/\n(?!2\.)/g, ' ')}</div>`).join('')}</div></div>`],
+  [s => s.isRequisitos, 'requi', s => `
+    <div class="v-nube"><img src="img/${s.cloud.img}" alt=""><b>${vEsc(vTexto(s.title.t))}</b></div>
+    ${s.columns.map((c, g) => `<div class="v-fila req-item" data-group="${g}"><img class="b" src="img/${c.banner.img}" alt=""><img class="c" src="img/${c.circle.img}" alt="">
+      <span class="ct${c.title.t.length > 16 ? ' largo' : ''}"${c.title.color ? ` style="color:#0b8494;font-size:calc(var(--v)*7.4)"` : ''}>${vEsc(vTexto(c.title.t)).replace(/^(\S+) (\S+)$/, '$1\n$2')}</span><span class="bt">${vEsc(vTexto(c.desc.t))}</span></div>`).join('')}
+    <img class="v-flynn" src="img/${s.flynn.img}" alt="">`],
+  [s => s.bg === 'image27.png', 'edu', s => `
+    <div class="v-tit v-flyn req-item" data-group="1">${vDe(s, 1)}</div><img class="v-foto" src="img/v_edu.webp" alt="Edutainment">
+    <div class="v-cuatro"><span>Divertido</span><span>Entretenido</span><span>Entendible</span><span>Fácil</span></div>
+    <div class="v-frase v-card req-item" data-group="0">${vDe(s, 0)}</div>`],
+  [s => s.bg === 'image28.jpg', 'valores', s => `
+    <img class="v-foto" src="img/v_ninos.webp" alt=""><div class="v-tit req-item" data-group="0">${vDe(s, 0)}</div>
+    <img class="v-valores-barras req-item" data-group="0" src="img/v_barras.webp" alt="">`],
+  [s => s.texts && /^Libro \d/.test(s.texts[0].t), 'libro', (s, el) => {
+    el.style.setProperty('--fondo', `url('img/${s.bg}')`);
+    return `<div class="v-dib req-item" data-group="0"><img src="img/${s.images[0].img}" alt=""></div>
+      <div class="v-tit req-item" data-group="0">${vDe(s, 0).replace(' :', ':')}</div>
+      <div class="v-txt req-item" data-group="1">${vDe(s, 1).replace(/\n{2,}/g, '\n\n')}</div>`; }],
+  [s => s.bg === '#fc9c0c', 'camp', s => {
+    const col = ['', '#d0e4ff', '#ffe6cc', '#fff3c4', '#e3ccf0', '#e5f0d3'];
+    const partes = g => { const d = document.createElement('div'); d.innerHTML = s.texts.find(x => x.revealGroup === g).t; return [...d.querySelectorAll('span')].map(x => vEsc(vTexto(x.innerHTML))); };
+    const tabla = q => { const d = document.createElement('div'); d.innerHTML = s.texts.find(x => x.t.includes(q)).t; const h = d.firstElementChild.children; return `<div class="v-card"><h4>${vEsc(vTexto(h[0].innerHTML))}</h4>${vEsc(vTexto(h[1].innerHTML))}</div>`; };
+    const f = (() => { const d = document.createElement('div'); d.innerHTML = s.texts.find(x => x.t.includes('HORARIOS')).t; return [...d.querySelectorAll('span')].map(x => vEsc(vTexto(x.innerHTML).replace(/\n/g, ' '))); })();
+    const m = vTexto(s.texts.find(x => x.t.includes('ASESORIA')).t).replace(/\s+/g, ' ').match(/^(\S+) (.*?) (\+\S+) (.*?) Total (\S+) (.*)$/);
+    return `<div class="v-campt req-item" data-group="0"><img src="img/image53.png" alt=""><b>BIONIC CAMP<br>VIRTUAL</b></div>
+      ${[1, 2, 3, 4, 5].map(g => { const p = partes(g); return `<div class="v-paso req-item" data-group="${g}" style="--c:${col[g]}"><b>${p[0]}</b><span>${p[1]}</span></div>`; }).join('')}
+      <div class="v-horas req-item" data-group="0"><div class="v-card f"><span>${f[0]}</span><em>${f[1]}</em><span>${f[2]}</span></div>${tabla('MAÑANA')}${tabla('TARDE')}</div>
+      <div class="v-meses v-card req-item" data-group="0"><span><em>${m[1]}</em>${m[2]}</span><span><em>${m[3]}</em>${m[4]}</span><span><em>${m[5]}</em>${m[6]} en total</span></div>`; }],
+  [s => s.images && s.images.length === 3 && s.images.some(i => i.img === 'image57.png'), 'repaso', s => `
+    <div class="req-item" data-group="0"><img class="v-foto" src="img/image27.png" alt="Edutainment"><img class="v-repaso-barras" src="img/v_barras.webp" alt="Los 7 valores"><img class="v-foto" src="img/image57.png" alt="Bionic Camp"></div>`],
+  [s => s.revealCount === 36, 'inv', s => {
+    const it = (g, c) => `<div class="i v-card req-item ${c || ''}" data-group="${g}">${vDe(s, g).replace('Prácticas Online con Talent\nCoach en vivo', 'Prácticas Online con\nTalent Coach en vivo')}</div>`;
+    const pr = (g, x, c) => `<div class="v-precio req-item ${c || ''}" data-group="${g}">${vDe(s, g).replace(' ', '&nbsp;')}${x ? `<i class="x req-item" data-group="${x}"></i>` : ''}</div>`;
+    const pl = (g, k) => `<div class="req-item${k === 2 ? ' mes' : ''}" data-group="${g}">${vDe(s, g)}</div>`;
+    const x = g => `<i class="x req-item" data-group="${g}"></i>`;
+    // 1 qué recibe (listas) · 2 cuánto vale · 3 lo académico no se paga · 4 cómo paga
+    return `<div class="v-logoinv custom-img req-item" data-group="0">${makeBionicLogoSVG()}</div>
+      <div class="v-cols"><div><div class="h req-item" data-group="1">${vDe(s, 1)}</div>${[2, 3, 4, 5, 6, 7].map(g => it(g)).join('')}</div>
+      <div><div class="h custom-text req-item" data-group="8">${vDe(s, 8)}</div>${[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map(g => it(g, [9, 17, 18, 19].includes(g) ? 'fuerte' : '')).join('')}</div></div>
+      <div class="v-vale">
+        ${pr(21, 24, 'grande')}
+        <div class="v-parte v-card aca"><b>${vDe(s, 1)}</b><ul><li>12 meses de programa</li><li>Prácticas en vivo</li><li>Asesorías con el Talent Coach</li></ul>${pr(22)}${x(25)}</div>
+        <div class="v-parte v-card mat custom-text"><b>${vDe(s, 8)}</b><ul><li>${vDe(s, 9)}</li><li>${vDe(s, 17)}</li><li>${vDe(s, 18)}</li></ul>${pr(23)}</div>
+        <div class="v-solo req-item" data-group="25">Invierte en el <b>material</b> y recibe <b>todo el programa</b></div>
+      </div>
+      <div class="v-planes req-item" data-group="26">
+        ${[[26, 0, 0, 0], [27, 31, 29, 32], [28, 33, 30, 34]].map((f, k) => `<div class="n req-item" data-group="${f[0]}">${vDe(s, f[0])}</div>${k ? f.slice(1).map(pl).join('') : `<div class="todo req-item" data-group="35">${vDe(s, 35)} <small>Bs al contado</small></div>${['', 'Inicial', 'Cuotas', 'Mensual'].map(t => `<span class="req-item" data-group="27">${t}</span>`).join('')}`}`).join('')}
+      </div>
+      <div class="v-mat req-item" data-group="20" data-hide-group="21"><img src="img/image60.jpg" alt="Material"></div>`; }]
+];
+SLIDES.forEach((s, i) => {
+  const r = V_ARMAR.find(x => x[0](s)); if (!r) return;
+  const el = stage.querySelector(`.slide[data-idx="${i}"]`), v = document.createElement('div');
+  v.className = 'vert v-' + r[1];
+  v.innerHTML = r[2](s, el);
+  el.classList.add('con-vert', { edu: 's-edu', inv: 's-inversion' }[r[1]] || 's-' + r[1]);
+  el.appendChild(v);
+});
+
+// La forma de la ventana decide: alta y angosta = vertical. La acostada queda como siempre.
+const vMedia = window.matchMedia('(max-aspect-ratio: 4/5)');
+const vAplicar = () => document.body.classList.toggle('vertical', vMedia.matches);
+vMedia.addEventListener ? vMedia.addEventListener('change', vAplicar) : vMedia.addListener(vAplicar);
+vAplicar();
+
+// Botón de la portada: abre la presentación en una ventana con forma de celular
+(() => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'menu-seguir ventana-cel'; b.textContent = '📱 Ventana para celular';
+  b.title = 'Para compartir en Meet cuando el papá está en el celular';
+  b.onclick = e => {
+    e.stopPropagation();
+    const alto = Math.max(560, Math.min(920, (screen.availHeight || 900) - 110));
+    const ancho = Math.min(560, Math.round(alto * .56));
+    const w = window.open(location.href.split('#')[0], 'bionicVentanaCelular',
+      `popup=yes,width=${ancho},height=${alto},left=${Math.max(0, Math.round((screen.availWidth - ancho) / 2))},top=20`);
+    if (w) w.focus(); else b.textContent = 'Permita las ventanas emergentes y vuelva a tocar';
+  };
+  if (!matchMedia('(hover: none)').matches) stage.querySelector('.slide[data-idx="0"]').appendChild(b);
+})();
+
+
 // ── LIVIANA: los videos cortos (ex GIFs) solo corren en la diapositiva que se ve ──
 // Antes las diapositivas quedaban armadas con sus 12 GIFs (49 MB) animándose todo
 // el tiempo aunque estuvieran escondidas. Ahora: la diapositiva actual reproduce sus
@@ -2902,8 +3171,30 @@ function gifsActivar(idx){
 SLIDES.forEach((s,i)=>{ const b=document.createElement('button'); b.className='dot'; b.onclick=()=>goto(i); dotsBox.appendChild(b); });
 
 // How many "reveal steps" a slide has (vocab groups or infographic texts).
+// --- INVERSIÓN: cada columna sale de un clic y los montos, un plan por clic, empezando por el que diga el papá ---
+const INV_IDX = SLIDES.findIndex(s => s.revealCount === 36), INV_PASOS = 17, INV_MONTOS = 14;
+const INV_ETIQUETA = { 26: 'corto', 27: 'mediano', 28: 'largo' };
+const INV_SIGUE = { mediano: ['mediano', 'largo', 'corto'], largo: ['largo', 'mediano', 'corto'], corto: ['corto', 'mediano', 'largo'] };
+let invOrden = INV_SIGUE.mediano;
+// en qué clic aparece cada pieza (los números de SLIDES no se tocan)
+function invPaso(g) {
+  if (g <= 7) return Math.min(g, 1);
+  if (g <= 19) return 2;
+  if (g <= 30) return g - 17;
+  return INV_MONTOS + invOrden.indexOf(g <= 32 ? 'mediano' : g <= 34 ? 'largo' : 'corto');
+}
+// el asesor toca Corto, Mediano o Largo (o las teclas 1, 2, 3) y salen los montos de ese plan
+function invElegir(plan) {
+  const vistos = invOrden.slice(0, Math.max(0, revealed[INV_IDX] - INV_MONTOS));
+  if (vistos.includes(plan)) return;
+  invOrden = [...new Set([...vistos, ...INV_SIGUE[plan]])];
+  revealed[INV_IDX] = INV_MONTOS + vistos.length + 1;
+  applyReveal();
+}
+
 function slideUnitCount(s){
   if(s.isCover) return 0;
+  if(s === SLIDES[INV_IDX]) return INV_PASOS;
   if(s.isCustom) return s.revealCount || 0;
   if(s.groups)  return s.groups.length;
   if(s.texts)   return s.texts.length;
@@ -2930,6 +3221,8 @@ function applyReveal(){
 
   const n=revealed[cur];
   const total=slideUnitCount(SLIDES[cur]);
+  if (cur === INV_IDX && n <= INV_MONTOS) invOrden = INV_SIGUE.mediano;
+  const paso = cur === INV_IDX ? invPaso : g => g;
   sEl.querySelectorAll('.item').forEach(el=>{
     el.classList.toggle('show', (+el.dataset.group) < n);
     el.style.cursor = ((+el.dataset.group) < n) ? 'pointer':'';
@@ -2937,15 +3230,17 @@ function applyReveal(){
   sEl.querySelectorAll('.info-text').forEach(el=> el.classList.toggle('show', (+el.dataset.group) < n));
   sEl.querySelectorAll('.word').forEach(el=> el.classList.toggle('clickable',(+el.dataset.group)<n));
   sEl.querySelectorAll('.req-item').forEach(el=> {
-    let show = (+el.dataset.group) < n;
-    if (el.dataset.hideGroup !== undefined && n > (+el.dataset.hideGroup)) show = false;
+    let show = paso(+el.dataset.group) < n;
+    if (el.dataset.hideGroup !== undefined && n > paso(+el.dataset.hideGroup)) show = false;
     el.classList.toggle('show', show);
   });
+  if (cur === INV_IDX) sEl.dataset.momento = n < 5 ? 1 : n < 9 ? 2 : n < 10 ? 3 : 4;
   const decor=sEl.querySelector('.decor'); if(decor) decor.classList.toggle('show', n>0);
   revealBtn.disabled = n>=total;
 }
 
 function goto(i){
+  if (stage.contains(document.activeElement)) document.activeElement.blur();
   document.querySelectorAll('video').forEach(v => v.pause());
   cur=(i+SLIDES.length)%SLIDES.length;
   stage.querySelectorAll('.slide').forEach(s=>s.classList.toggle('active',+s.dataset.idx===cur));
@@ -2956,6 +3251,7 @@ function goto(i){
 }
 
 function revealNext(){
+  if (SLIDES[cur].isCierre) return; // es la última: un clic de más no vuelve a la portada
   if (cur === MENU_IDX) { menuMirar(); return; }
   if (cur === JUEGO_IDX) { juego.focus(); return; } // del juego se sale con sus botones
   if (SLIDES[cur].isCover) {
@@ -2989,7 +3285,9 @@ let secretClickCount = 0;
 let secretClickTimer = null;
 
 stage.addEventListener('click', e=>{
-  if (cur === SLIDES.length - 1) { // Última diapositiva
+  const plan = cur === INV_IDX && revealed[cur] >= 12 && e.target.closest('.req-item.show:not(.v-planes):not(span)');
+  if (plan && INV_ETIQUETA[plan.dataset.group]) { invElegir(INV_ETIQUETA[plan.dataset.group]); return; }
+  if (cur >= SLIDES.length - 2) { // inversión y despedida
     const isMaterialBtn = e.target.closest('.custom-text') && e.target.closest('.custom-text').textContent.includes('MATERIAL');
     const isLogoBtn = e.target.closest('.custom-img') && (e.target.closest('.custom-img').querySelector('svg') || e.target.closest('.custom-img').innerHTML.includes('BIONIC'));
     
@@ -3010,8 +3308,7 @@ stage.addEventListener('click', e=>{
       
       if (secretClickCount >= 3) {
         secretClickCount = 0;
-        const widget = document.querySelector('.cupo-widget');
-        widget.style.display = widget.style.display === 'flex' ? 'none' : 'flex';
+        cupo.alternar();
       }
       return; // Detener flujo normal
     }
@@ -3046,6 +3343,7 @@ window.addEventListener('keydown',e=>{
   if (tag==='VIDEO'||tag==='AUDIO') return; // Let the player handle space/arrows
   // Con una tarjeta o un botón de las pruebas enfocado, Enter y Espacio lo aprietan
   if ((e.code==='Space'||e.code==='Enter') && e.target.closest && e.target.closest('.menu-slide button, .otra-prueba')) return;
+  if (cur === INV_IDX && revealed[cur] >= 12 && /^[1-3]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); invElegir(['corto', 'mediano', 'largo'][e.key - 1]); return; }
   if (cur === MENU_IDX && !document.body.classList.contains('edit-mode-active') && /^[1-4]$/.test(e.key)) { e.preventDefault(); elegirPrueba(+e.key - 1); return; }
   if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();revealNext();}
   else if(e.code==='ArrowLeft'){e.preventDefault();revealPrev();}
@@ -3292,203 +3590,87 @@ goto(0);
   }, {passive: false});
 })();
 
-// --- CUPO WIDGET LOGIC ---
-(() => {
-  const RIGHT_CODE   = "2312";
-  const EXPIRING_CODES = [
-    "1749","8263","9051","2378","6540","3187","7426","5903","4812","9635",
-    "2074","8359","4107","7294","1586","6049","3921","8710","5462","9837"
-  ];
-  const EXPIRY_DATE  = new Date("2025-10-02T23:59:59");
-  const DURATION_MS  = 15 * 60 * 1000;
-  const ALERT_START  = 30 * 1000;
+// --- CUPO ESPECIAL: código que da Gerencia o Dirección → requisitos → planes. Tapa toda la pantalla: nunca hay dos precios a la vista ---
+const cupo = (() => {
+  const CODIGO = '2312', DURACION_MS = 15 * 60 * 1000;
+  const VENCIDOS = ['1749','8263','9051','2378','6540','3187','7426','5903','4812','9635','2074','8359','4107','7294','1586','6049','3921','8710','5462','9837'];
+  const PLANES = [['6 meses', 2200, 6, 1050], ['8 meses', 2000, 8, 850], ['10 meses', 1800, 10, 720]];
+  const w = document.querySelector('.cupo-widget'), caja = document.getElementById('cupo-caja');
+  let reloj = null;
 
-  const $ = (id) => document.getElementById(id);
-  const input      = $("cupo-input");
-  const btnCheck   = $("cupo-btn");
-  const resultDiv  = $("cupo-result");
-  const timerBox   = $("timer-box");
-  const labelEl    = $("timer-label");
-  const countEl    = $("timer-count");
-  const actions    = $("action-buttons");
-  const btnAccept  = $("btn-accept");
-  const btnReject  = $("btn-reject");
-  const btnConfirm = $("btn-confirm");
+  const pintar = h => {
+    clearInterval(reloj);
+    caja.innerHTML = '<button type="button" class="cupo-x" aria-label="Cerrar">✕</button>' + h;
+    caja.querySelector('.cupo-x').onclick = cerrar;
+    w.scrollTop = 0;
+  };
+  const alTocar = (id, f) => { document.getElementById(id).onclick = f; };
+  const boton = (id, t) => `<button type="button" class="cupo-ok" id="${id}">${t}</button>`;
 
-  let timerId = null, deadline = null;
-  let alertIntervalId = null, alertStarted = false;
-  let flowClosed = false;
-
-  function renderCupo() {
-    resultDiv.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">' +
-        '<div>' +
-          '<h3 style="margin:0 0 4px;font-size:18px;color:var(--text-main);font-weight:800;">CUPO CORPORATIVO</h3>' +
-          '<div style="font-size:12px;color:var(--text-muted);">Autorizado por: <span style="color:var(--accent-cyan);font-weight:800;">Gerencia</span></div>' +
-        '</div>' +
-        '<span style="background:rgba(46,196,182,0.12);color:var(--accent-green);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;border:2px solid var(--accent-green);">VALIDO 15 MIN</span>' +
-      '</div>' +
-      '<ul class="plan-list">' +
-        '<li><b>Contado</b><span>7000 Bs</span></li>' +
-        '<li><b>Plan 6 meses</b><span>Inicial 2200 Bs &nbsp;|&nbsp; 6x 1050 Bs</span></li>' +
-        '<li><b>Plan 8 meses</b><span>Inicial 2000 Bs &nbsp;|&nbsp; 8x 850 Bs</span></li>' +
-        '<li><b>Plan 10 meses</b><span>Inicial 1800 Bs &nbsp;|&nbsp; 10x 720 Bs</span></li>' +
-      '</ul>';
+  function abrir(inicio) {
+    w.style.display = 'flex';
+    pintar(`<h2>Código de autorización</h2>
+      <input id="cupo-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Código de autorización"><p class="cupo-error" id="cupo-error"></p>`);
+    const i = document.getElementById('cupo-input');
+    i.oninput = () => {
+      const c = i.value = i.value.replace(/\D/g, '');
+      document.getElementById('cupo-error').textContent = '';
+      if (c.length < 4) return;
+      if (c === CODIGO) return requisitos();
+      document.getElementById('cupo-error').textContent = VENCIDOS.includes(c) ? 'El código ha vencido.' : 'Código no válido. Intente nuevamente.';
+      i.select();
+    };
+    i.value = inicio || '';
+    i.focus();
   }
 
-  function startCountdown(ms) {
-    stopAllTimers();
-    flowClosed = false;
-    deadline = Date.now() + ms;
-    tick();
-    timerId = setInterval(tick, 250);
-    actions.style.display = "flex";
-    btnConfirm.style.display = "none";
-    alertStarted = false;
-    countEl.classList.remove("timer-alert");
-    countEl.style.color = "var(--text-main)";
-    countEl.style.fontSize = "58px";
+  function cerrar() { clearInterval(reloj); w.style.display = 'none'; caja.innerHTML = ''; }
+
+  // primero los requisitos: son el motivo del precio que viene después
+  function requisitos() {
+    pintar(`<h2>Requisitos para Cupo Corporativo</h2><p class="cupo-dato">Autoriza: Gerencia o Dirección</p>
+      <ol class="cupo-req">
+        <li><div><b>20 contactos conocidos</b><span>De preferencia, conocidos del niño(a). Los primeros 5, hoy.</span></div></li>
+        <li><div><b>Un video al finalizar el programa</b><span>Contando cómo le fue, con sus propias palabras y sin guion.</span></div></li>
+        <li><div><b>Decisión inmediata</b><span>El cupo se confirma en este momento.</span></div></li>
+      </ol>${boton('btn-accept', 'Aceptar')}`);
+    alTocar('btn-accept', planes);
   }
 
-  function stopAllTimers() {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    if (alertIntervalId) { clearInterval(alertIntervalId); alertIntervalId = null; }
+  function planes() {
+    const fin = Date.now() + DURACION_MS;
+    pintar(`<h2>Cupo Corporativo</h2><p class="cupo-dato">Autorización vigente: <span id="timer-count">15:00</span></p>
+      <div class="cupo-planes"><div class="n">Contado</div><div class="todo">7.000 <small>Bs</small></div>
+        <span></span><span>Inicial</span><span>Cuotas</span><span>Mensual</span>
+        ${PLANES.map(([n, i, c, m]) => `<div class="n">${n}</div><div>${i}</div><div>${c}</div><div class="mes">${m}</div>`).join('')}</div>
+      ${boton('btn-accept', 'Aceptar')}`);
+    alTocar('btn-accept', aprobado);
+    reloj = setInterval(() => {
+      const s = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+      document.getElementById('timer-count').textContent = `${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      if (!s) pintar('<h2>Cupo Corporativo</h2><p>El tiempo de esta autorización ha finalizado.</p>');
+    }, 250);
   }
 
-  function beep(times, dur, freq, gap) {
-    times = times||1; dur = dur||140; freq = freq||900; gap = gap||80;
-    try {
-      var ctx = new (window.AudioContext || window.webkitAudioContext)();
-      var when = ctx.currentTime;
-      for (var i = 0; i < times; i++) {
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, when);
-        gain.gain.setValueAtTime(0.001, when);
-        gain.gain.linearRampToValueAtTime(0.2, when + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, when + dur/1000);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(when); osc.stop(when + dur/1000);
-        when += (dur + gap) / 1000;
+  function aprobado() {
+    pintar('<h2>Cupo aprobado</h2>' + boton('btn-confirm', 'Confirmar depósito'));
+    alTocar('btn-confirm', () => pintar('<h2>¡Bienvenidos a Bionic Mind!</h2><p>Gracias por su confianza</p>'));
+  }
+
+  const abierto = () => w.style.display === 'flex';
+  // con la ventana abierta, las teclas no pasan las diapositivas de atrás
+  window.addEventListener('keydown', e => {
+    if (abierto()) {
+      if (e.key === 'Escape') cerrar();
+      else if (e.target.id !== 'cupo-input' && !(e.target.closest && e.target.closest('.cupo-caja button'))) {
+        if (/^(Arrow|Enter| |f$|F$)/.test(e.key)) e.preventDefault();
       }
-      setTimeout(function(){ if(ctx.close) ctx.close(); }, times*(dur+gap)+200);
-    } catch(e) {}
-  }
-
-  function startLast30sAlert() {
-    if (alertStarted) return;
-    alertStarted = true;
-    countEl.classList.add("timer-alert");
-    beep(1);
-    alertIntervalId = setInterval(function(){ beep(1); }, 1000);
-  }
-
-  function endEffects() {
-    stopAllTimers();
-    actions.style.display = "none";
-    btnConfirm.style.display = "none";
-    resultDiv.innerHTML =
-      '<div style="text-align:center;padding:20px;">' +
-        '<p style="margin:0;color:var(--text-main);font-size:18px;font-weight:800;">El tiempo de autorizacion ha finalizado.</p>' +
-        '<p style="margin:8px 0 0;color:var(--text-muted);font-size:14px;">Solicita un nuevo codigo al asesor.</p>' +
-      '</div>';
-    labelEl.style.display = "none";
-    countEl.style.display = "none";
-    countEl.classList.remove("timer-alert");
-  }
-
-  function tick() {
-    if (flowClosed) return;
-    var left = Math.max(0, deadline - Date.now());
-    var m = Math.floor(left / 60000);
-    var s = Math.floor((left % 60000) / 1000);
-    countEl.textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
-    if (left <= ALERT_START) startLast30sAlert();
-    if (left <= 0) endEffects();
-  }
-
-  btnAccept.addEventListener("click", function() {
-    flowClosed = true;
-    stopAllTimers();
-    labelEl.style.display = "none";
-    actions.style.display = "none";
-    countEl.style.display = "block";
-    countEl.textContent = "APROBADO!";
-    countEl.style.color = "var(--accent-green)";
-    countEl.style.fontSize = "42px";
-    countEl.classList.remove("timer-alert");
-    btnConfirm.style.display = "block";
-  });
-
-  btnConfirm.addEventListener("click", function() {
-    btnConfirm.textContent = "PROCESANDO...";
-    btnConfirm.style.pointerEvents = "none";
-    btnConfirm.classList.remove("btn-pulse");
-    setTimeout(function(){ btnConfirm.style.display = "none"; }, 2000);
-  });
-
-  btnReject.addEventListener("click", function() {
-    flowClosed = true;
-    stopAllTimers();
-    actions.style.display = "none";
-    btnConfirm.style.display = "none";
-    labelEl.style.display = "none";
-    countEl.style.display = "none";
-    countEl.classList.remove("timer-alert");
-    resultDiv.innerHTML = '<p style="margin:0;color:var(--text-muted);font-size:16px;text-align:center;padding:20px;">Cupo rechazado.</p>';
-  });
-
-  function handleCheck() {
-    var code = (input.value || "").trim();
-    resultDiv.style.display = "block";
-    btnConfirm.textContent = "CONFIRMAR DEPOSITO";
-    btnConfirm.style.pointerEvents = "auto";
-    btnConfirm.classList.add("btn-pulse");
-
-    // restart animation
-    resultDiv.classList.remove("cupo-result-card");
-    void resultDiv.offsetWidth;
-    resultDiv.classList.add("cupo-result-card");
-
-    if (code === RIGHT_CODE) {
-      renderCupo();
-      labelEl.style.display = "block";
-      countEl.style.display = "block";
-      timerBox.style.display = "flex";
-      startCountdown(DURATION_MS);
-      return;
+      e.stopImmediatePropagation();
+    } else if (SLIDES[cur].isCierre && /^\d$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault(); abrir(e.key); // en la despedida alcanza con escribir el código
     }
-
-    var idx = EXPIRING_CODES.indexOf(code);
-    if (idx !== -1) {
-      var now = new Date();
-      if (now > EXPIRY_DATE) {
-        resultDiv.innerHTML = '<p style="margin:0;color:var(--accent-red);text-align:center;padding:15px;font-weight:700;">El codigo ha vencido.</p>';
-        timerBox.style.display = "none";
-        stopAllTimers();
-      } else {
-        renderCupo();
-        labelEl.style.display = "block";
-        countEl.style.display = "block";
-        timerBox.style.display = "flex";
-        startCountdown(DURATION_MS);
-      }
-      return;
-    }
-
-    resultDiv.innerHTML = '<p style="margin:0;color:var(--accent-red);text-align:center;padding:15px;">Codigo no valido. Intenta nuevamente.</p>';
-    timerBox.style.display = "none";
-    stopAllTimers();
-  }
-
-  btnCheck.addEventListener("click", handleCheck);
-  input.addEventListener("keydown", function(e){ if(e.key==="Enter") handleCheck(); });
-
-  // Prevent widget clicks from advancing slides
-  document.querySelector(".cupo-widget").addEventListener("click", function(e){ e.stopPropagation(); });
-
-  console.log("[Cupo Widget] Ready. btn:", btnCheck, "input:", input);
+  }, true);
+  return { alternar: () => abierto() ? cerrar() : abrir() };
 })();
 
 // En la copia de prueba (localhost) no se guarda nada en el navegador
