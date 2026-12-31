@@ -5,7 +5,6 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './juego.html',
-  './_test_widget.js',
   './new_slides.json',
   './scratch.json',
   './img/image2.png',
